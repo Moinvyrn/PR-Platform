@@ -1,0 +1,20 @@
+# Normalise line endings so clones behave the same everywhere.
+* text=auto
+
+# Batch files must be CRLF. cmd.exe can mis-parse labels and goto targets in a
+# file with LF endings, so this is correctness, not preference.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts must stay LF, even when checked out on Windows.
+*.sh text eol=lf
+
+# Never touch binaries.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
