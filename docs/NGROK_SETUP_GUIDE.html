@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ngrok Setup Guide — PR Platform</title>
+<style>
+  :root {
+    --ink: #12161C;
+    --paper: #FAF9F6;
+    --gold: #D9A441;
+    --gold-dark: #8A6420;
+    --green: #2F9E62;
+    --coral: #C0392B;
+    --slate: #5B6472;
+    --border: #E2DFD9;
+    --surface: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 48px 24px 80px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  main { max-width: 760px; margin: 0 auto; }
+
+  header {
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+
+  h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--slate); font-size: 15px; }
+
+  h2 {
+    margin: 40px 0 14px;
+    font-size: 21px;
+    letter-spacing: -.01em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { margin: 26px 0 8px; font-size: 16px; }
+
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: #EFEDE8;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  pre {
+    background: var(--ink);
+    color: #F2F0EC;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    margin: 32px 0 12px;
+  }
+  .step-num {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    align-self: center;
+  }
+  .step h2 { margin: 0; border: none; padding: 0; }
+
+  .callout {
+    border-left: 4px solid var(--gold);
+    background: #FBF6EA;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 0 0 18px;
+  }
+  .callout.warn { border-left-color: var(--coral); background: #FCEEEC; }
+  .callout.good { border-left-color: var(--green); background: #EBF6F0; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #F3F1ED; font-weight: 600; }
+  td code { font-size: .85em; }
+
+  .done { color: var(--green); font-weight: 600; }
+  .todo { color: var(--gold-dark); font-weight: 600; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--slate);
+    font-size: 13px;
+  }
+
+  .print-hint {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  @media print {
+    body { padding: 0; background: #fff; font-size: 11.5pt; }
+    .print-hint { display: none; }
+    pre { background: #F3F1ED; color: var(--ink); border: 1px solid var(--border); }
+    h2 { page-break-after: avoid; }
+    .step, .callout, table, pre { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #666; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="print-hint">
+  <strong>To save as PDF:</strong> press <code style="background:#3a3f47;color:#fff">Ctrl</code> + <code style="background:#3a3f47;color:#fff">P</code>, then choose <em>Save as PDF</em> as the destination.
+</div>
+
+<header>
+  <p class="eyebrow">PR Platform · Setup Guide</p>
+  <h1>Exposing your dev server with ngrok</h1>
+  <p>So you can test the platform from any device, and so Paystack and Clerk webhooks can reach you.</p>
+</header>
+
+<div class="callout good">
+  <strong>Already done for you</strong>
+  <p>ngrok <strong>3.3.1</strong> is installed on your machine, and <code>next.config.ts</code> has been updated to accept requests from ngrok domains and your local network. Without that change Next.js 16 would reject every request from the tunnel with a cross-origin error.</p>
+</div>
+
+<!-- ───────────────────────────────────────────── -->
+<div class="step"><span class="step-num">1</span><h2>Add your authtoken</h2></div>
+
+<p>Sign in at <a href="https://dashboard.ngrok.com">dashboard.ngrok.com</a>, open <strong>Your Authtoken</strong>, and copy it. Then run:</p>
+
+<pre><code>ngrok config add-authtoken YOUR_TOKEN_HERE</code></pre>
+
+<p>This is a one-time step — ngrok remembers it.</p>
+
+<!-- ───────────────────────────────────────────── -->
+<div class="step"><span class="step-num">2</span><h2>Claim a static domain</h2></div>
+
+<div class="callout warn">
+  <strong>Do not skip this</strong>
+  <p>Without a static domain, ngrok gives you a <em>different random URL every time you restart it</em>. You would have to re-edit your environment file and reconfigure every webhook each time. Free accounts get one permanent domain — take it.</p>
+</div>
+
+<p>In the ngrok dashboard go to <strong>Domains</strong> → <strong>Create Domain</strong>. You will get something like:</p>
+
+<pre><code>mueen-pr.ngrok-free.app</code></pre>
+
+<!-- ───────────────────────────────────────────── -->
+<div class="step"><span class="step-num">3</span><h2>Start the tunnel</h2></div>
+
+<p>Keep your dev server running, and open a <strong>second terminal</strong>:</p>
+
+<pre><code>cd "D:\Mueen\WEB SYSTEMS\pr-platform"
+ngrok http 3000 --url=mueen-pr.ngrok-free.app</code></pre>
+
+<p>Replace the domain with your own. Your site is now reachable at <code>https://your-domain.ngrok-free.app</code> from anywhere.</p>
+
+<div class="callout">
+  <strong>Note the capital M</strong>
+  <p>The project path is <code>D:\Mueen\...</code>. Using lowercase <code>mueen</code> causes Node to load modules twice and produces a confusing <code>workStore</code> error.</p>
+</div>
+
+<!-- ───────────────────────────────────────────── -->
+<div class="step"><span class="step-num">4</span><h2>Send me the domain</h2></div>
+
+<p>This step matters more than it looks. Once you have the domain, three things need updating:</p>
+
+<table>
+  <thead>
+    <tr><th>Setting</th><th>Currently</th><th>Why it matters</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>NEXT_PUBLIC_APP_URL</code></td>
+      <td><code>http://localhost:3000</code></td>
+      <td>Every link in every email points at localhost — useless to anyone but you</td>
+    </tr>
+    <tr>
+      <td><code>allowedDevOrigins</code></td>
+      <td>wildcard</td>
+      <td>Tighten to your exact domain</td>
+    </tr>
+    <tr>
+      <td>Paystack callback</td>
+      <td>localhost</td>
+      <td>Card payments cannot complete without a public callback</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tell me the domain and I will wire all three up.</p>
+
+<!-- ───────────────────────────────────────────── -->
+<h2>What to expect</h2>
+
+<h3>A warning page on first visit</h3>
+<p>Free ngrok shows an interstitial before your site. Click through it. If it becomes annoying for other testers, start the tunnel like this instead:</p>
+<pre><code>ngrok http 3000 --url=your-domain.ngrok-free.app \
+  --request-header-add "ngrok-skip-browser-warning: 1"</code></pre>
+
+<h3>Sign-in should work as normal</h3>
+<p>You are on Clerk development keys, which are not locked to a domain. If sign-in misbehaves over the tunnel, tell me and I will add the domain to Clerk's allowed origins.</p>
+
+<h3>Restart the dev server first</h3>
+<p>The <code>next.config.ts</code> change only takes effect on restart.</p>
+
+<!-- ───────────────────────────────────────────── -->
+<h2>Why this is worth doing</h2>
+
+<p>Beyond sharing a link, the tunnel unblocks two things that are currently impossible on localhost:</p>
+
+<ul>
+  <li><strong>Paystack webhooks.</strong> Paystack must POST to a public URL to confirm payments. This is the last missing piece for real card payments.</li>
+  <li><strong>Real email testing.</strong> Links inside notification emails become clickable by whoever receives them.</li>
+</ul>
+
+<p>It also lets the client see progress from their own device without anything being deployed.</p>
+
+<!-- ───────────────────────────────────────────── -->
+<h2>Quick reference</h2>
+
+<table>
+  <thead><tr><th>Task</th><th>Command</th></tr></thead>
+  <tbody>
+    <tr><td>Start dev server</td><td><code>npm run dev</code></td></tr>
+    <tr><td>Start tunnel</td><td><code>ngrok http 3000 --url=YOUR-DOMAIN</code></td></tr>
+    <tr><td>Check ngrok version</td><td><code>ngrok version</code></td></tr>
+    <tr><td>Tunnel inspector</td><td><a href="http://localhost:4040">http://localhost:4040</a></td></tr>
+    <tr><td>Stop the tunnel</td><td><code>Ctrl + C</code></td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>The inspector is genuinely useful</strong>
+  <p>Open <code>localhost:4040</code> while the tunnel runs to see every request that comes through, including full webhook payloads. When Paystack webhooks start arriving, this is where you debug them.</p>
+</div>
+
+<!-- ───────────────────────────────────────────── -->
+<h2>Status checklist</h2>
+
+<table>
+  <thead><tr><th>Step</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>ngrok installed (3.3.1)</td><td class="done">Done</td></tr>
+    <tr><td><code>next.config.ts</code> accepts tunnel origins</td><td class="done">Done</td></tr>
+    <tr><td>Authtoken added</td><td class="todo">You</td></tr>
+    <tr><td>Static domain claimed</td><td class="todo">You</td></tr>
+    <tr><td>Tunnel running</td><td class="todo">You</td></tr>
+    <tr><td>Domain sent to me</td><td class="todo">You</td></tr>
+    <tr><td><code>NEXT_PUBLIC_APP_URL</code> updated</td><td class="todo">Me, once you send it</td></tr>
+    <tr><td>Paystack webhook configured</td><td class="todo">Me, once keys exist</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  PR Platform — ngrok setup guide. Project at <code>D:\Mueen\WEB SYSTEMS\pr-platform</code>.
+</footer>
+
+</main>
+</body>
+</html>
