@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.emails/
+
+# Keep the placeholder template so the repo is usable after cloning
+!.env.local.example
