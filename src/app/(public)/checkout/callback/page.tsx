@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { AlertTriangle } from 'lucide-react'
-import { confirmPaystackPayment } from '@/lib/payments/settle'
+import { confirmPayment } from '@/lib/payments/settle'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 }
 
 /**
- * Paystack redirect target.
+ * Paystack/Flutterwave redirect target.
  *
  * Landing here is not proof of payment, so the reference is verified against
- * Paystack server-side before the order is advanced. The webhook does the same
- * work independently; whichever arrives first wins.
+ * the provider server-side before the order is advanced. The webhook does the
+ * same work independently; whichever arrives first wins.
  */
 export default async function CheckoutCallbackPage({
   searchParams,
@@ -24,9 +24,10 @@ export default async function CheckoutCallbackPage({
   searchParams: SearchParams
 }) {
   const query = await searchParams
-  const reference =
-    (Array.isArray(query.reference) ? query.reference[0] : query.reference) ??
-    (Array.isArray(query.trxref) ? query.trxref[0] : query.trxref)
+  const pick = (value: string | string[] | undefined) =>
+    Array.isArray(value) ? value[0] : value
+  // Paystack appends `reference`/`trxref`; Flutterwave appends `tx_ref`.
+  const reference = pick(query.reference) ?? pick(query.trxref) ?? pick(query.tx_ref)
 
   if (!reference) {
     return (
@@ -37,7 +38,7 @@ export default async function CheckoutCallbackPage({
     )
   }
 
-  const result = await confirmPaystackPayment(reference)
+  const result = await confirmPayment(reference)
 
   if (result.ok && result.orderNumber) {
     redirect(`/checkout/success?order=${result.orderNumber}`)
@@ -87,7 +88,7 @@ function CallbackError({
         </Link>
         <Link
           href="/contact"
-          className="px-5 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+          className="px-5 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
         >
           Contact support
         </Link>

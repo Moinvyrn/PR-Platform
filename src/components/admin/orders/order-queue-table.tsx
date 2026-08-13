@@ -31,7 +31,7 @@ export function OrderQueueTable({
             <li key={order.id}>
               <Link
                 href={`${basePath}/${order.id}`}
-                className="block p-4 rounded-xl border border-border bg-surface-raised hover:border-gold/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="block p-4 rounded-xl border border-border bg-surface-raised hover:border-green/30 hover:shadow-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <span className="font-mono text-xs text-foreground-muted">
@@ -43,7 +43,7 @@ export function OrderQueueTable({
                 <p className="flex items-center gap-1.5 font-medium text-ink">
                   {order.hasExtraRequirements && (
                     <Paperclip
-                      className="w-3.5 h-3.5 text-gold-dark shrink-0"
+                      className="w-3.5 h-3.5 text-green shrink-0"
                       aria-label="Customer has extra materials to send"
                     />
                   )}
@@ -91,7 +91,7 @@ export function OrderQueueTable({
                       <span className="truncate">{order.assignedStaffName}</span>
                     </span>
                   ) : (
-                    <span className="text-xs font-medium text-gold-dark">
+                    <span className="text-xs font-medium text-orange-600">
                       Unassigned
                     </span>
                   )}
@@ -107,7 +107,7 @@ export function OrderQueueTable({
       </ul>
 
       {/* Desktop — full table */}
-      <div className="hidden md:block rounded-xl border border-border bg-surface-raised overflow-hidden">
+      <div className="hidden md:block rounded-xl border border-border bg-surface-raised shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <caption className="sr-only">
@@ -115,13 +115,13 @@ export function OrderQueueTable({
             </caption>
             <thead>
               <tr className="border-b border-border bg-surface-muted/40 text-left">
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Order</th>
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Customer</th>
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Package</th>
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Status</th>
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted hidden lg:table-cell">Assigned</th>
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted text-right hidden lg:table-cell">Outlets</th>
-                <th scope="col" className="px-4 py-3 font-medium text-foreground-muted text-right">Value</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Order</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Customer</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Package</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Status</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted hidden lg:table-cell">Assigned</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted text-right hidden lg:table-cell">Outlets</th>
+                <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted text-right">Value</th>
               </tr>
             </thead>
             <tbody>
@@ -138,7 +138,7 @@ export function OrderQueueTable({
                     <td className="px-4 py-3 align-top">
                       <Link
                         href={`${basePath}/${order.id}`}
-                        className="font-mono text-xs font-medium text-ink hover:text-gold-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+                        className="font-mono text-xs font-medium text-ink hover:text-green transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
                       >
                         {order.orderNumber}
                       </Link>
@@ -160,7 +160,7 @@ export function OrderQueueTable({
                       <p className="flex items-center gap-1.5 text-foreground max-w-44">
                         {order.hasExtraRequirements && (
                           <Paperclip
-                            className="w-3.5 h-3.5 text-gold-dark shrink-0"
+                            className="w-3.5 h-3.5 text-green shrink-0"
                             aria-label="Customer has extra materials to send"
                           />
                         )}
@@ -186,7 +186,7 @@ export function OrderQueueTable({
                           <span className="truncate max-w-32">{order.assignedStaffName}</span>
                         </span>
                       ) : (
-                        <span className="text-xs text-gold-dark font-medium">Unassigned</span>
+                        <span className="text-xs text-orange-600 font-medium">Unassigned</span>
                       )}
                     </td>
 

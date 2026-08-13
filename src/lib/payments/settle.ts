@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { orderStatusHistory, orders, payments } from '@/lib/db/schema'
 import { getOrderByNumber, getOrderPayments } from '@/lib/dal/orders'
 import { verifyTransaction } from './paystack'
+import { verifyTransaction as verifyFlutterwaveTransaction } from './flutterwave'
 import { notifyOrderStatus } from '@/lib/email/notifications'
 
 /**
@@ -126,4 +127,74 @@ export async function confirmPaystackPayment(
   await markOrderPaid(order.id, payment?.id, verified.raw)
 
   return { ok: true, orderNumber: order.orderNumber, message: 'Payment confirmed.' }
+}
+
+/**
+ * Confirm a payment by asking Flutterwave directly, then advance the order.
+ *
+ * Mirrors `confirmPaystackPayment` exactly — see that function for the
+ * rationale (never trust the redirect itself, always re-verify server-side).
+ */
+export async function confirmFlutterwavePayment(
+  reference: string
+): Promise<{ ok: boolean; orderNumber?: string; message: string }> {
+  const order = await getOrderByNumber(reference)
+  if (!order) return { ok: false, message: 'That order could not be found.' }
+
+  if (order.status !== 'pending_payment') {
+    return {
+      ok: true,
+      orderNumber: order.orderNumber,
+      message: 'Payment already confirmed.',
+    }
+  }
+
+  const verified = await verifyFlutterwaveTransaction(reference)
+  if (!verified.ok) return { ok: false, message: verified.error }
+
+  if (verified.status !== 'success') {
+    return {
+      ok: false,
+      orderNumber: order.orderNumber,
+      message:
+        verified.status === 'failed'
+          ? 'That payment did not go through. Please try again.'
+          : 'Payment has not been completed yet.',
+    }
+  }
+
+  const [payment] = await getOrderPayments(order.id)
+
+  // Never settle an order for less than it costs.
+  if (payment && verified.amountCents < payment.amountCents) {
+    console.error(
+      `[confirmFlutterwavePayment] underpayment on ${reference}: ${verified.amountCents} < ${payment.amountCents}`
+    )
+    return {
+      ok: false,
+      orderNumber: order.orderNumber,
+      message: 'The amount paid does not match the order total. Please contact support.',
+    }
+  }
+
+  await markOrderPaid(order.id, payment?.id, verified.raw)
+
+  return { ok: true, orderNumber: order.orderNumber, message: 'Payment confirmed.' }
+}
+
+/**
+ * Confirm a payment via whichever provider the order was actually placed
+ * with, so the redirect callback page stays provider-agnostic.
+ */
+export async function confirmPayment(
+  reference: string
+): Promise<{ ok: boolean; orderNumber?: string; message: string }> {
+  const order = await getOrderByNumber(reference)
+  if (!order) return { ok: false, message: 'That order could not be found.' }
+
+  const [payment] = await getOrderPayments(order.id)
+
+  return payment?.provider === 'flutterwave'
+    ? confirmFlutterwavePayment(reference)
+    : confirmPaystackPayment(reference)
 }

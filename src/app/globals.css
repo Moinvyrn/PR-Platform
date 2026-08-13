@@ -11,9 +11,10 @@
      Semantic names following blueprint Section 9.2 pattern
      ------------------------------------------------------------------------- */
 
-  /* Core palette */
-  --color-ink: #12161C;
-  --color-paper: #FAF9F6;
+  /* Core palette — pale mint + sage green, matching Pressdia's actual brand
+     (confirmed from real screenshots, not the earlier text-fetch guess) */
+  --color-ink: #232B1B;
+  --color-paper: #F3F9E4;
   --color-gold: #D9A441;
   --color-gold-light: #F0D9A0;
   --color-gold-dark: #B8882E;
@@ -25,18 +26,29 @@
   --color-slate-light: #8C95A3;
 
   /* Semantic mappings */
-  --color-brand: #12161C;
-  --color-accent: #D9A441;
-  --color-surface: #FAF9F6;
+  --color-brand: #232B1B;
+  /* Primary CTA fill (light sage, paired with dark text) — was a dead alias,
+     now the button color Pressdia actually uses. */
+  --color-accent: #A8D878;
+  /* Real dashboards (Linear, Stripe, Vercel, Notion) treat brand color as an
+     accent, never a surface — chrome, canvas, and cards are all effectively
+     neutral, and separation comes from a hairline border, not a color block.
+     Green shows up with intent instead: buttons, the active nav item, icon
+     chips, links, badges. Canvas stays a hair off pure white so raised white
+     cards/chrome still read as elevated, without the whole screen looking
+     tinted. */
+  --color-surface: #FAFBF9;
   --color-surface-raised: #FFFFFF;
-  --color-surface-muted: #F3F1ED;
-  --color-foreground: #12161C;
+  --color-surface-muted: #F1F3EF;
+  /* Sidebar / topbar background — neutral, matching cards, on purpose. */
+  --color-chrome: #FFFFFF;
+  --color-foreground: #232B1B;
   --color-foreground-muted: #5B6472;
-  --color-border: #E2DFD9;
-  --color-border-muted: #EEECE7;
+  --color-border: #E4E8E0;
+  --color-border-muted: #ECEFEA;
   --color-success: #2F9E62;
   --color-danger: #D9564C;
-  --color-warning: #D9A441;
+  --color-warning: #F97316;
   --color-info: #3B82F6;
 
   /* -------------------------------------------------------------------------
@@ -103,7 +115,7 @@ body {
    ============================================================================= */
 
 ::selection {
-  background-color: var(--color-gold-light);
+  background-color: var(--color-accent);
   color: var(--color-ink);
 }
 
@@ -203,4 +215,103 @@ body {
 
 @utility dialog-enter {
   animation: dialog-pop-in 150ms ease-out;
+}
+
+/* =============================================================================
+   Marquee — continuous logo/outlet strip. Two duplicated tracks shifted by
+   exactly half their combined width give a seamless loop with no visible seam.
+   ============================================================================= */
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+/* =============================================================================
+   Blog post body — admin-authored HTML/plain text, styled without pulling in
+   a typography plugin for what's currently a single rendering surface.
+   ============================================================================= */
+
+.blog-content {
+  color: var(--color-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.blog-content > * + * {
+  margin-top: 1.25em;
+}
+
+.blog-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-top: 2em;
+}
+
+.blog-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 1.75em;
+}
+
+.blog-content a {
+  color: var(--color-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-content strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.blog-content ul,
+.blog-content ol {
+  padding-left: 1.5em;
+}
+
+.blog-content li + li {
+  margin-top: 0.5em;
+}
+
+.blog-content ul {
+  list-style: disc;
+}
+
+.blog-content ol {
+  list-style: decimal;
+}
+
+.blog-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding-left: 1em;
+  color: var(--color-foreground-muted);
+  font-style: italic;
+}
+
+.blog-content img {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.blog-content pre {
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+  padding: 1em;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.blog-content code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
 }

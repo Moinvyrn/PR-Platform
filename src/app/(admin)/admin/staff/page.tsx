@@ -55,14 +55,14 @@ export default async function AdminStaffPage({
       />
 
       {/* How someone becomes staff */}
-      <div className="px-5 py-4 rounded-xl border border-border bg-surface-muted/40">
+      <div className="px-5 py-4 rounded-xl border border-border bg-surface-raised shadow-xs">
         <h2 className="text-sm font-semibold text-ink mb-1">Adding a new editor</h2>
         <p className="text-sm text-foreground-muted leading-relaxed">
           Send them the site link and ask them to sign in once — they will appear
           here as a customer. Find them under{' '}
           <Link
             href="/admin/staff?filter=customers"
-            className="text-gold-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="text-green font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Customers
           </Link>
@@ -84,10 +84,10 @@ export default async function AdminStaffPage({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col p-4 rounded-xl border border-border bg-surface-raised"
+            className="flex flex-col p-4 rounded-xl border border-border bg-surface-raised shadow-xs"
           >
             <dt className="text-sm text-foreground-muted">{stat.label}</dt>
-            <dd className="text-2xl font-semibold text-ink tabular-nums mt-0.5">
+            <dd className="text-[26px] leading-tight font-semibold text-ink tabular-nums mt-1">
               {stat.value}
             </dd>
           </div>

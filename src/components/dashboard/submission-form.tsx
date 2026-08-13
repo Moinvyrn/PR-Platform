@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useId, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { FileText, Link2, Loader2 } from 'lucide-react'
+import { FileText, Link2, Loader2, Paperclip, X } from 'lucide-react'
 import { submitMaterials, type SubmissionField } from '@/lib/actions/submissions'
 import { idleActionState } from '@/lib/types/action-state'
 
@@ -43,6 +43,32 @@ export function SubmissionForm({
   const uid = useId()
 
   const [mode, setMode] = useState<'text' | 'link'>('text')
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([])
+
+  function addFiles(files: FileList | null) {
+    if (!files || files.length === 0) return
+    setSelectedFiles((prev) => {
+      const next = [...prev, ...Array.from(files)]
+      // A file input's FileList is replaced (not merged) on every selection,
+      // so accumulating across multiple picks needs a rebuilt DataTransfer.
+      const transfer = new DataTransfer()
+      next.forEach((f) => transfer.items.add(f))
+      if (fileInputRef.current) fileInputRef.current.files = transfer.files
+      return next
+    })
+  }
+
+  function removeFile(index: number) {
+    setSelectedFiles((prev) => {
+      const next = prev.filter((_, i) => i !== index)
+      // Keep the underlying <input> in sync so the removed file is not submitted.
+      const transfer = new DataTransfer()
+      next.forEach((f) => transfer.items.add(f))
+      if (fileInputRef.current) fileInputRef.current.files = transfer.files
+      return next
+    })
+  }
 
   useEffect(() => {
     if (state.status !== 'success') return
@@ -119,7 +145,7 @@ export function SubmissionForm({
               aria-pressed={mode === 'text'}
               className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 mode === 'text'
-                  ? 'border-gold/50 bg-gold/5 text-ink'
+                  ? 'border-green/50 bg-green/5 text-ink'
                   : 'border-border text-foreground-muted hover:bg-surface-muted'
               }`}
             >
@@ -132,7 +158,7 @@ export function SubmissionForm({
               aria-pressed={mode === 'link'}
               className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 mode === 'link'
-                  ? 'border-gold/50 bg-gold/5 text-ink'
+                  ? 'border-green/50 bg-green/5 text-ink'
                   : 'border-border text-foreground-muted hover:bg-surface-muted'
               }`}
             >
@@ -231,19 +257,58 @@ export function SubmissionForm({
 
       {/* Catch-all for anything this form cannot accept. Kept as its own
           section so it reads as an invitation, not a footnote. */}
-      <fieldset className="space-y-3 p-6 rounded-xl border border-gold/40 bg-gold/5">
+      <fieldset className="space-y-3 p-6 rounded-xl border border-green/40 bg-green/5">
         <legend className="px-2 text-sm font-semibold text-ink">
           Anything else to send us?
         </legend>
 
         <p className="text-sm text-foreground leading-relaxed">
           Have images, a logo, video, charts, or anything else that should go
-          with your release? Tell us here and we&rsquo;ll email you to collect
-          it. Not sure it fits the form? Describe it anyway.
+          with your release? Attach the files below.
         </p>
 
+        <div data-field="files">
+          <label
+            htmlFor={`${uid}-files`}
+            className="flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-dashed border-border bg-surface-raised text-sm font-medium text-foreground-muted hover:bg-surface-muted hover:text-foreground cursor-pointer transition-colors"
+          >
+            <Paperclip className="w-4 h-4" aria-hidden="true" />
+            Attach files
+          </label>
+          <input
+            ref={fileInputRef}
+            id={`${uid}-files`}
+            name="files"
+            type="file"
+            multiple
+            onChange={(e) => addFiles(e.target.files)}
+            className="sr-only"
+          />
+
+          {selectedFiles.length > 0 && (
+            <ul className="mt-2 space-y-1.5">
+              {selectedFiles.map((file, index) => (
+                <li
+                  key={`${file.name}-${index}`}
+                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-border bg-surface-raised text-sm"
+                >
+                  <span className="truncate text-foreground">{file.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeFile(index)}
+                    className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-md text-foreground-muted hover:text-coral hover:bg-coral-light transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="sr-only">Remove {file.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
         <label htmlFor={`${uid}-extra`} className="sr-only">
-          Describe any additional materials or requirements
+          Anything you couldn&rsquo;t attach, or extra notes
         </label>
         <textarea
           id={`${uid}-extra`}
@@ -252,13 +317,13 @@ export function SubmissionForm({
           rows={4}
           maxLength={5000}
           defaultValue={extraRequirements ?? ''}
-          placeholder="e.g. I have 3 product photos and our company logo in SVG. I'd also like the release to link to our launch video."
+          placeholder="e.g. There's also a launch video too large to attach here — I'll email a link separately."
           aria-invalid={errorFor('extraRequirements') ? true : undefined}
           aria-describedby={`${uid}-extra-hint`}
           className={`${inputBase} ${borderFor('extraRequirements')} resize-y bg-surface-raised`}
         />
         <p id={`${uid}-extra-hint`} className="text-xs text-foreground-muted">
-          Optional. Leave blank if your release is complete as written.
+          Optional. For anything you couldn&rsquo;t attach above, or notes about what you sent.
         </p>
         <FieldError message={errorFor('extraRequirements')} />
       </fieldset>
@@ -273,7 +338,7 @@ export function SubmissionForm({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           {pending && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
           {pending

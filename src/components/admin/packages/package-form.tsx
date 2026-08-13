@@ -333,6 +333,10 @@ export function PackageForm({ mode, categories, platforms, package: pkg }: Props
             <FieldError id={`${uid}-currency-error`} message={errorFor('currency')} />
           </div>
         </div>
+        <p className="text-xs text-foreground-muted">
+          A USD-equivalent price is shown automatically everywhere, converted from
+          this price using the current exchange rate — no need to set it separately.
+        </p>
       </fieldset>
 
       {/* ---------------------------------------------------------------- */}
@@ -543,7 +547,7 @@ export function PackageForm({ mode, categories, platforms, package: pkg }: Props
                         key={p.id}
                         className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm cursor-pointer transition-colors ${
                           checked
-                            ? 'border-gold/40 bg-gold/5 text-ink'
+                            ? 'border-green/40 bg-green/5 text-ink'
                             : 'border-border text-foreground-muted hover:bg-surface-muted'
                         }`}
                       >
@@ -551,9 +555,14 @@ export function PackageForm({ mode, categories, platforms, package: pkg }: Props
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleOutlet(p.id)}
-                          className="w-4 h-4 rounded border-border accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                          className="w-4 h-4 rounded border-border accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                         />
-                        <span className="min-w-0 truncate">{p.name}</span>
+                        <span className="min-w-0 truncate">
+                          {p.name}
+                          {!p.isActive && (
+                            <span className="text-foreground-muted"> (inactive)</span>
+                          )}
+                        </span>
                       </label>
                     )
                   })}
@@ -573,7 +582,7 @@ export function PackageForm({ mode, categories, platforms, package: pkg }: Props
             type="checkbox"
             name="isActive"
             defaultChecked={pkg ? pkg.isActive : true}
-            className="mt-0.5 w-4 h-4 rounded border-border accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="mt-0.5 w-4 h-4 rounded border-border accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           />
           <span>
             <span className="block text-sm font-medium text-foreground">
@@ -590,7 +599,7 @@ export function PackageForm({ mode, categories, platforms, package: pkg }: Props
             type="checkbox"
             name="isFeatured"
             defaultChecked={pkg?.isFeatured ?? false}
-            className="mt-0.5 w-4 h-4 rounded border-border accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="mt-0.5 w-4 h-4 rounded border-border accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           />
           <span>
             <span className="block text-sm font-medium text-foreground">
@@ -614,7 +623,7 @@ export function PackageForm({ mode, categories, platforms, package: pkg }: Props
         <button
           type="submit"
           disabled={pending}
-          className="px-5 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="px-5 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           {pending
             ? mode === 'create'

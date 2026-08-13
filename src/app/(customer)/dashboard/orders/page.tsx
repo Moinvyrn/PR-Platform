@@ -69,7 +69,7 @@ export default async function CustomerOrdersPage({
         actions={
           <Link
             href="/packages"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             New order
@@ -116,7 +116,7 @@ export default async function CustomerOrdersPage({
               tab === 'all' ? (
                 <Link
                   href="/packages"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
                 >
                   Browse packages
                 </Link>
@@ -142,7 +142,7 @@ export default async function CustomerOrdersPage({
                 <Link
                   href={`/dashboard/orders/${order.id}`}
                   className={`block p-4 sm:p-5 rounded-xl border bg-surface-raised transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    needsAction ? 'border-gold/40' : 'border-border hover:border-gold/20'
+                    needsAction ? 'border-green/40' : 'border-border hover:border-green/20'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">

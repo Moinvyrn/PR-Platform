@@ -11,6 +11,8 @@
     "db:studio": "drizzle-kit studio",
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx --env-file=.env.local src/lib/db/seed.ts",
+    "db:seed-blog": "tsx --env-file=.env.local src/lib/db/seed-blog.ts",
+    "db:seed-outlet-logos": "tsx --env-file=.env.local src/lib/db/seed-outlet-logos.ts",
     "db:sync-users": "tsx --env-file=.env.local src/lib/db/sync-users.ts",
     "db:audit": "tsx --env-file=.env.local src/lib/db/audit.ts",
     "db:orders": "tsx --env-file=.env.local src/lib/db/orders-report.ts",
@@ -20,7 +22,9 @@
   "dependencies": {
     "@clerk/nextjs": "^7.7.1",
     "@neondatabase/serverless": "^1.1.0",
+    "@react-pdf/renderer": "^4.6.0",
     "@tanstack/react-query": "^5.101.4",
+    "@vercel/blob": "^2.8.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",

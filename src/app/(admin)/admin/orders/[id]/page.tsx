@@ -7,6 +7,7 @@ import {
   getOrderMessages,
   getOrderDetailForActor,
 } from '@/lib/dal/customer-orders'
+import { getPublicationReport } from '@/lib/dal/orders'
 
 type Params = Promise<{ id: string }>
 
@@ -24,10 +25,11 @@ export default async function AdminOrderDetailPage({ params }: { params: Params 
 
   // Reuse the customer detail loader for the related collections; it applies the
   // same scoping and returns internal notes for staff.
-  const [detail, staff, messages] = await Promise.all([
+  const [detail, staff, messages, report] = await Promise.all([
     getOrderDetailForActor(id, actor),
     listAssignableStaff(),
     getOrderMessages(id, actor),
+    record.order.status === 'completed' ? getPublicationReport(id) : null,
   ])
   if (!detail) notFound()
 
@@ -43,6 +45,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Params 
       outlets={detail.outlets}
       history={detail.history}
       files={detail.files}
+      report={report}
       messages={messages}
     />
   )

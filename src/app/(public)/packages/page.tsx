@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Filter, PackageSearch } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
 import { getCategoriesWithPackages, getPackages } from '@/lib/dal/packages'
+import { getUsdToNgnRate, ngnCentsToUsdCents } from '@/lib/currency/exchange-rate'
 import { formatCurrency } from '@/lib/utils'
 
 export const metadata: Metadata = {
@@ -23,9 +24,10 @@ export default async function PackagesPage({
   const activeCategory = raw ?? 'all'
 
   // Only active, non-archived packages reach the public catalogue.
-  const [items, categories] = await Promise.all([
+  const [items, categories, usdRate] = await Promise.all([
     getPackages({ categorySlug: activeCategory, sort: 'price_asc' }),
     getCategoriesWithPackages(),
+    getUsdToNgnRate(),
   ])
 
   const filters = [{ id: 'all', name: 'All Packages', slug: 'all' }, ...categories]
@@ -102,12 +104,12 @@ export default async function PackagesPage({
                 key={pkg.id}
                 className={`flex flex-col p-6 rounded-xl border bg-surface-raised transition-all duration-300 hover:shadow-md ${
                   pkg.isFeatured
-                    ? 'border-gold/40 ring-1 ring-gold/20'
-                    : 'border-border hover:border-gold/20'
+                    ? 'border-green/40 ring-1 ring-green/20'
+                    : 'border-border hover:border-green/20'
                 }`}
               >
                 {pkg.isFeatured && (
-                  <div className="inline-flex self-start items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/20 text-gold-dark text-xs font-medium mb-3">
+                  <div className="inline-flex self-start items-center gap-1 px-2.5 py-0.5 rounded-full bg-green/10 border border-green/20 text-green text-xs font-medium mb-3">
                     Popular
                   </div>
                 )}
@@ -134,6 +136,15 @@ export default async function PackagesPage({
                     <span className="text-2xl font-bold text-ink tabular-nums">
                       {formatCurrency(pkg.priceCents, pkg.currency)}
                     </span>
+                  )}
+                  {usdRate && pkg.currency === 'NGN' && (
+                    <p className="text-sm text-foreground-muted tabular-nums">
+                      ≈ {formatCurrency(
+                        ngnCentsToUsdCents(pkg.discountedPriceCents ?? pkg.priceCents, usdRate),
+                        'USD',
+                        'en-US'
+                      )}
+                    </p>
                   )}
                   <p className="text-xs text-foreground-muted mt-1">
                     {pkg.deliveryDaysMin !== null && pkg.deliveryDaysMax !== null && (
@@ -168,8 +179,8 @@ export default async function PackagesPage({
                   href={`/packages/${pkg.slug}`}
                   className={`mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                     pkg.isFeatured
-                      ? 'bg-ink text-paper hover:bg-ink/90'
-                      : 'bg-surface-muted text-foreground hover:bg-ink hover:text-paper'
+                      ? 'bg-accent text-ink hover:bg-accent/90'
+                      : 'bg-surface-muted text-foreground hover:bg-accent hover:text-ink'
                   }`}
                 >
                   Select Package

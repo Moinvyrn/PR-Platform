@@ -36,7 +36,14 @@ export type PackageListItem = {
 }
 
 export type PackageDetail = PackageListItem & {
-  outlets: { id: string; name: string; region: string | null; category: string | null }[]
+  outlets: {
+    id: string
+    name: string
+    region: string | null
+    category: string | null
+    isActive: boolean
+    logoUrl: string | null
+  }[]
 }
 
 export type CategoryOption = { id: string; name: string; slug: string }
@@ -46,6 +53,8 @@ export type MediaPlatformOption = {
   name: string
   region: string | null
   category: string | null
+  isActive: boolean
+  logoUrl: string | null
 }
 
 /** Archived packages are soft-deleted; `all` is admin-only. */
@@ -192,24 +201,42 @@ export async function getPackageBySlug(slug: string): Promise<PackageDetail | nu
 
   if (rows.length === 0) return null
 
-  return { ...normalizeRow(rows[0]), outlets: await getPackageOutlets(rows[0].id) }
+  return {
+    ...normalizeRow(rows[0]),
+    outlets: await getPackageOutlets(rows[0].id, { activeOnly: true }),
+  }
 }
 
-/** Outlets attached to a package, alphabetised. */
-export async function getPackageOutlets(packageId: string) {
+/**
+ * Outlets attached to a package, alphabetised.
+ *
+ * `activeOnly` defaults to false so admin callers (editing a package) always
+ * see the true current state, including any outlet that's since been
+ * deactivated. The public-facing lookup passes `activeOnly: true` so
+ * customers never see an outlet staff has turned off.
+ */
+export async function getPackageOutlets(packageId: string, options: { activeOnly?: boolean } = {}) {
+  const { activeOnly = false } = options
+
   return db
     .select({
       id: mediaPlatforms.id,
       name: mediaPlatforms.name,
       region: mediaPlatforms.region,
       category: mediaPlatforms.category,
+      isActive: mediaPlatforms.isActive,
+      logoUrl: mediaPlatforms.logoUrl,
     })
     .from(packageMediaPlatforms)
     .innerJoin(
       mediaPlatforms,
       eq(packageMediaPlatforms.mediaPlatformId, mediaPlatforms.id)
     )
-    .where(eq(packageMediaPlatforms.packageId, packageId))
+    .where(
+      activeOnly
+        ? and(eq(packageMediaPlatforms.packageId, packageId), eq(mediaPlatforms.isActive, true))
+        : eq(packageMediaPlatforms.packageId, packageId)
+    )
     .orderBy(asc(mediaPlatforms.name))
 }
 
@@ -239,7 +266,12 @@ export async function getCategoriesWithPackages(): Promise<CategoryOption[]> {
     .orderBy(asc(packageCategories.name))
 }
 
-/** Full outlet roster for the package form's multi-select. */
+/**
+ * Full outlet roster — active and inactive both, since callers (the package
+ * form's picker, and the admin media-platforms page) need full visibility.
+ * Nothing public reads this directly; public outlet display goes through
+ * `getPackageOutlets({ activeOnly: true })` instead.
+ */
 export async function getMediaPlatforms(): Promise<MediaPlatformOption[]> {
   return db
     .select({
@@ -247,9 +279,29 @@ export async function getMediaPlatforms(): Promise<MediaPlatformOption[]> {
       name: mediaPlatforms.name,
       region: mediaPlatforms.region,
       category: mediaPlatforms.category,
+      isActive: mediaPlatforms.isActive,
+      logoUrl: mediaPlatforms.logoUrl,
     })
     .from(mediaPlatforms)
     .orderBy(asc(mediaPlatforms.region), asc(mediaPlatforms.name))
+}
+
+/** Single outlet lookup, for the admin edit form. */
+export async function getMediaPlatformById(id: string): Promise<MediaPlatformOption | null> {
+  const [row] = await db
+    .select({
+      id: mediaPlatforms.id,
+      name: mediaPlatforms.name,
+      region: mediaPlatforms.region,
+      category: mediaPlatforms.category,
+      isActive: mediaPlatforms.isActive,
+      logoUrl: mediaPlatforms.logoUrl,
+    })
+    .from(mediaPlatforms)
+    .where(eq(mediaPlatforms.id, id))
+    .limit(1)
+
+  return row ?? null
 }
 
 /**
@@ -291,4 +343,17 @@ export async function getPackageCounts() {
     .from(packages)
 
   return row ?? { total: 0, active: 0, inactive: 0, archived: 0 }
+}
+
+/** Counts for the admin media platforms list header. */
+export async function getMediaPlatformCounts() {
+  const [row] = await db
+    .select({
+      total: sql<number>`count(*)::int`,
+      active: sql<number>`count(*) filter (where ${mediaPlatforms.isActive} = true)::int`,
+      inactive: sql<number>`count(*) filter (where ${mediaPlatforms.isActive} = false)::int`,
+    })
+    .from(mediaPlatforms)
+
+  return row ?? { total: 0, active: 0, inactive: 0 }
 }

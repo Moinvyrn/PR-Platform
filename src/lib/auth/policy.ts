@@ -48,6 +48,8 @@ export const PERMISSIONS = [
   'blog.manage',
   // Media platforms
   'media_platform.manage',
+  // Support
+  'support.manage',
 ] as const
 
 export type Permission = (typeof PERMISSIONS)[number]
@@ -115,6 +117,7 @@ export const STAFF_PERMISSIONS = [
   'manage_discounts',
   'view_audit_log',
   'manage_settings',
+  'manage_media_platforms',
 ] as const
 
 export type StaffPermission = (typeof STAFF_PERMISSIONS)[number]
@@ -129,6 +132,7 @@ export const STAFF_PERMISSION_MAP: Record<StaffPermission, Permission[]> = {
   manage_discounts: ['discount.manage'],
   view_audit_log: ['audit.read'],
   manage_settings: ['settings.manage'],
+  manage_media_platforms: ['media_platform.manage'],
 }
 
 /** Labels and descriptions for the staff management UI. */
@@ -171,6 +175,10 @@ export const STAFF_PERMISSION_LABELS: Record<
   manage_settings: {
     label: 'Manage settings',
     description: 'Change platform-wide configuration.',
+  },
+  manage_media_platforms: {
+    label: 'Manage media platforms',
+    description: 'Add, edit, and activate/deactivate media outlets.',
   },
 }
 

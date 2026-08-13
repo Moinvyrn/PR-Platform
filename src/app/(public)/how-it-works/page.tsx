@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Globe, FileText, Radio, BarChart3, CreditCard, Upload, Eye, ArrowRight } from 'lucide-react'
+import { ScrollReveal } from '@/components/marketing/scroll-reveal'
 
 export const metadata: Metadata = {
   title: 'How It Works',
@@ -67,51 +68,61 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* Steps */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-24">
-        <div className="space-y-12">
-          {steps.map((step, index) => (
-            <div key={step.number} className="relative">
-              {/* Connector line */}
-              {index < steps.length - 1 && (
-                <div className="absolute left-6 top-16 bottom-0 w-px bg-border hidden lg:block" />
-              )}
+      {/* Steps — alternating zigzag on desktop, single column on mobile */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-24">
+        <div className="relative">
+          {/* Continuous center connector line, desktop only */}
+          <div className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-px bg-border" aria-hidden="true" />
 
-              <div className="flex gap-6 lg:gap-10">
-                {/* Step indicator */}
-                <div className="hidden lg:flex flex-col items-center shrink-0">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-ink text-paper text-sm font-mono font-bold">
-                    {step.number}
+          <div className="space-y-10 lg:space-y-16">
+            {steps.map((step, index) => {
+              const isEven = index % 2 === 0
+              return (
+                <ScrollReveal key={step.number} delayMs={Math.min(index * 60, 240)}>
+                  <div className="lg:grid lg:grid-cols-[1fr_3rem_1fr] lg:items-center lg:gap-6">
+                    {/* Center dot, sits on the connector line. Explicit row-start
+                        matters here — without it, auto-placement refuses to
+                        backtrack to column 1 once this column-2 item has moved
+                        the placement cursor forward, silently bumping the left
+                        (isEven) cards onto a second row instead of centering
+                        them against the dot. */}
+                    <div className="hidden lg:flex lg:col-start-2 lg:row-start-1 justify-center relative z-10">
+                      <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-ink text-paper text-sm font-mono font-bold">
+                        {step.number}
+                      </div>
+                    </div>
+
+                    {/* Content — alternates left/right column on desktop */}
+                    <div className={`lg:row-start-1 ${isEven ? 'lg:col-start-1' : 'lg:col-start-3'}`}>
+                      <div className="p-6 rounded-xl border border-border bg-surface-raised hover:border-green/20 transition-colors">
+                        <div className="flex items-start gap-4 mb-4">
+                          <div className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg bg-ink text-paper text-xs font-mono font-bold shrink-0">
+                            {step.number}
+                          </div>
+                          <div className="flex-1">
+                            <h2 className="text-lg font-semibold text-ink mb-2">{step.title}</h2>
+                            <p className="text-sm text-foreground-muted leading-relaxed">{step.description}</p>
+                          </div>
+                          <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-lg bg-surface-muted shrink-0">
+                            <step.icon className="w-5 h-5 text-foreground-muted" />
+                          </div>
+                        </div>
+
+                        <ul className="space-y-2">
+                          {step.details.map((detail) => (
+                            <li key={detail} className="flex items-start gap-2 text-sm text-foreground-muted">
+                              <span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />
+                              {detail}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
-                </div>
-
-                {/* Content */}
-                <div className="flex-1 p-6 rounded-xl border border-border bg-surface-raised hover:border-gold/20 transition-colors">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg bg-ink text-paper text-xs font-mono font-bold shrink-0">
-                      {step.number}
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="text-lg font-semibold text-ink mb-2">{step.title}</h2>
-                      <p className="text-sm text-foreground-muted leading-relaxed">{step.description}</p>
-                    </div>
-                    <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-lg bg-surface-muted shrink-0">
-                      <step.icon className="w-5 h-5 text-foreground-muted" />
-                    </div>
-                  </div>
-
-                  <ul className="space-y-2 ml-0 lg:ml-0">
-                    {step.details.map((detail) => (
-                      <li key={detail} className="flex items-start gap-2 text-sm text-foreground-muted">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          ))}
+                </ScrollReveal>
+              )
+            })}
+          </div>
         </div>
       </section>
 
@@ -124,7 +135,7 @@ export default function HowItWorksPage() {
           <p className="text-foreground-muted mb-6">Browse our packages and place your first order today.</p>
           <Link
             href="/packages"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper text-sm font-semibold rounded-lg hover:bg-ink/90 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all"
           >
             Browse Packages
             <ArrowRight className="w-4 h-4" />

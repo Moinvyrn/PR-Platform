@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ShoppingBag } from 'lucide-react'
+import { ShoppingBag, UserRoundX, ArrowUpRight } from 'lucide-react'
 import { PageHeader } from '@/components/shell/page-header'
 import { EmptyState } from '@/components/ui/empty-state'
 import { QueueFilters } from '@/components/admin/orders/queue-filters'
@@ -78,16 +78,22 @@ export default async function AdminOrdersPage({
       />
 
       {counts.unassigned > 0 && (
-        <div className="flex items-center justify-between gap-4 px-5 py-4 rounded-xl border border-gold/40 bg-gold/10 flex-wrap">
-          <p className="text-sm text-ink">
+        <div className="flex items-center gap-4 px-5 py-4 rounded-xl border border-border bg-surface-raised shadow-xs flex-wrap">
+          <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-green/10 text-green shrink-0" aria-hidden="true">
+            <UserRoundX className="w-[18px] h-[18px]" />
+          </div>
+          <p className="text-sm text-ink flex-1 min-w-0">
             <strong className="font-semibold tabular-nums">{counts.unassigned}</strong>{' '}
-            active order{counts.unassigned === 1 ? '' : 's'} not yet assigned to anyone.
+            <span className="text-foreground-muted">
+              active order{counts.unassigned === 1 ? '' : 's'} not yet assigned to anyone.
+            </span>
           </p>
           <Link
             href="/admin/orders?filter=all&assignee=unassigned"
-            className="text-sm font-medium text-gold-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-green hover:text-green/80 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm shrink-0"
           >
             Show unassigned
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
       )}

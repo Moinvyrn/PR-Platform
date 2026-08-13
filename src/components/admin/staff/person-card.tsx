@@ -31,7 +31,7 @@ type Props = {
 const GRANTS_ENABLED = false
 
 const ROLE_STYLE: Record<string, string> = {
-  super_admin: 'bg-gold/10 border-gold/30 text-gold-dark',
+  super_admin: 'bg-violet-50 border-violet-200 text-violet-700',
   editor: 'bg-green-light border-green/30 text-green',
   customer: 'bg-surface-muted border-border text-foreground-muted',
   media_partner: 'bg-surface-muted border-border text-foreground-muted',
@@ -66,7 +66,7 @@ export function PersonCard({ person, isSelf }: Props) {
         : null
 
   return (
-    <li className="rounded-xl border border-border bg-surface-raised overflow-hidden">
+    <li className="rounded-xl border border-border bg-surface-raised shadow-xs hover:shadow-sm transition-shadow overflow-hidden">
       <div className="flex items-start justify-between gap-4 p-5 flex-wrap">
         <div className="flex items-start gap-3 min-w-0">
           <span
@@ -74,7 +74,7 @@ export function PersonCard({ person, isSelf }: Props) {
             aria-hidden="true"
           >
             {isAdmin ? (
-              <ShieldCheck className="w-5 h-5 text-gold-dark" />
+              <ShieldCheck className="w-5 h-5 text-violet-600" />
             ) : person.role === 'editor' ? (
               <Shield className="w-5 h-5 text-green" />
             ) : (
@@ -204,14 +204,14 @@ export function PersonCard({ person, isSelf }: Props) {
               {STAFF_PERMISSIONS.map((permission: StaffPermission) => (
                 <label
                   key={permission}
-                  className="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-surface-raised cursor-pointer hover:border-gold/30 transition-colors has-[:checked]:border-gold/50 has-[:checked]:bg-gold/5"
+                  className="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-surface-raised cursor-pointer hover:border-green/30 transition-colors has-[:checked]:border-green/50 has-[:checked]:bg-green/5"
                 >
                   <input
                     type="checkbox"
                     name="permissions"
                     value={permission}
                     defaultChecked={person.grants.includes(permission)}
-                    className="mt-0.5 w-4 h-4 rounded border-border accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    className="mt-0.5 w-4 h-4 rounded border-border accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   />
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-foreground">
@@ -229,7 +229,7 @@ export function PersonCard({ person, isSelf }: Props) {
           <button
             type="submit"
             disabled={grantPending}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {grantPending && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             Save permissions

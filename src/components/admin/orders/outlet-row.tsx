@@ -50,7 +50,7 @@ export function OutletRow({ orderId, outlet }: Props) {
                   href={outlet.publishedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-gold-dark hover:underline"
+                  className="inline-flex items-center gap-1 text-green hover:underline"
                 >
                   live article
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -69,7 +69,7 @@ export function OutletRow({ orderId, outlet }: Props) {
                   ? 'bg-coral-light text-coral border-coral/30'
                   : outlet.status === 'pending'
                     ? 'bg-surface-muted text-foreground-muted border-border'
-                    : 'bg-gold/10 text-gold-dark border-gold/30'
+                    : 'bg-green/10 text-green border-green/30'
             }`}
           >
             {outlet.status}
@@ -162,7 +162,7 @@ export function OutletRow({ orderId, outlet }: Props) {
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center gap-2 px-3 py-1.5 bg-ink text-paper text-xs font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent text-ink text-xs font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {pending ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />

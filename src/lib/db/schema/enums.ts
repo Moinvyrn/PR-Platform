@@ -21,6 +21,7 @@ export const staffPermissionEnum = pgEnum('staff_permission', [
   'manage_discounts',
   'view_audit_log',
   'manage_settings',
+  'manage_media_platforms',
 ])
 
 // ---------------------------------------------------------------------------

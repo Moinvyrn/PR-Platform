@@ -136,7 +136,7 @@ export const ADMIN_NAV: readonly NavItem[] = [
     icon: 'mediaPlatforms',
     permission: 'media_platform.manage',
     section: 'admin',
-    ready: false,
+    ready: true,
   },
   {
     href: '/admin/customers',
@@ -184,7 +184,15 @@ export const ADMIN_NAV: readonly NavItem[] = [
     icon: 'blog',
     permission: 'blog.manage',
     section: 'admin',
-    ready: false,
+    ready: true,
+  },
+  {
+    href: '/admin/support',
+    label: 'Support',
+    icon: 'messages',
+    permission: 'support.manage',
+    section: 'admin',
+    ready: true,
   },
   {
     href: '/admin/settings',
@@ -192,7 +200,7 @@ export const ADMIN_NAV: readonly NavItem[] = [
     icon: 'settings',
     permission: 'settings.manage',
     section: 'admin',
-    ready: false,
+    ready: true,
   },
 ]
 

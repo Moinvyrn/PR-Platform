@@ -132,7 +132,7 @@ export function MobileNav({
         ref={drawerRef}
         className={cn(
           'absolute left-0 top-0 bottom-0 w-72 max-w-[80vw]',
-          'bg-surface-raised shadow-xl',
+          'bg-chrome shadow-xl',
           'flex flex-col',
           'animate-in slide-in-from-left duration-200',
           'overscroll-contain'
@@ -175,17 +175,24 @@ export function MobileNav({
                   <Link
                     href={item.href}
                     className={cn(
-                      'flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium',
+                      'flex items-center gap-3 px-2.5 py-2.5 rounded-lg text-sm font-medium',
                       'transition-colors duration-150',
                       active
                         ? 'bg-ink text-paper'
                         : 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
                     )}
                   >
-                    <Icon className="w-5 h-5 shrink-0" />
+                    <span
+                      className={cn(
+                        'flex items-center justify-center w-7 h-7 rounded-md shrink-0',
+                        active && 'bg-white/15'
+                      )}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
                     <span>{item.label}</span>
                     {item.badge !== undefined && item.badge > 0 && (
-                      <span className="ml-auto flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-coral text-white text-xs font-semibold">
+                      <span className="ml-auto flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-coral text-white text-xs font-semibold tabular-nums">
                         {item.badge}
                       </span>
                     )}

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import {
   CheckCircle2,
   Clock,
+  Download,
   ExternalLink,
   FileText,
   Globe,
@@ -21,7 +22,7 @@ import {
   getOrderDetailForActor,
   markMessagesRead,
 } from '@/lib/dal/customer-orders'
-import type { OrderStatus } from '@/lib/dal/orders'
+import { getPublicationReport, type OrderStatus } from '@/lib/dal/orders'
 import { formatCurrency, formatDate, formatDateTime } from '@/lib/utils'
 
 type Params = Promise<{ id: string }>
@@ -33,8 +34,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 const OUTLET_TONE: Record<string, string> = {
   pending: 'bg-surface-muted text-foreground-muted border-border',
-  submitted: 'bg-gold/10 text-gold-dark border-gold/30',
-  accepted: 'bg-gold/10 text-gold-dark border-gold/30',
+  submitted: 'bg-green/10 text-green border-green/30',
+  accepted: 'bg-green/10 text-green border-green/30',
   published: 'bg-green-light text-green border-green/30',
   rejected: 'bg-coral-light text-coral border-coral/30',
   replaced: 'bg-surface-muted text-foreground-muted border-border',
@@ -66,6 +67,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
   const needsSubmission =
     status === 'submission_required' || status === 'revision_requested'
   const publishedCount = outlets.filter((o) => o.status === 'published').length
+  const report = status === 'completed' ? await getPublicationReport(id) : null
 
   return (
     <div className="space-y-8">
@@ -79,8 +81,8 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
 
       {/* Action banner */}
       {needsSubmission && (
-        <div className="flex items-start gap-4 p-5 rounded-xl border border-gold/40 bg-gold/10">
-          <Upload className="w-6 h-6 text-gold-dark shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-start gap-4 p-5 rounded-xl border border-green/40 bg-green/10">
+          <Upload className="w-6 h-6 text-green shrink-0 mt-0.5" aria-hidden="true" />
           <div className="flex-1 min-w-0">
             <h2 className="font-semibold text-ink mb-1">
               {status === 'revision_requested'
@@ -94,7 +96,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
             </p>
             <Link
               href={`/dashboard/orders/${order.id}/submit`}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               {status === 'revision_requested' ? 'Resubmit materials' : 'Submit materials'}
@@ -139,11 +141,24 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
               <h2 id="outlets-heading" className="text-base font-semibold text-ink">
                 Outlets
               </h2>
-              {outlets.length > 0 && (
-                <span className="text-sm text-foreground-muted tabular-nums">
-                  {publishedCount} of {outlets.length} published
-                </span>
-              )}
+              <div className="flex items-center gap-3">
+                {outlets.length > 0 && (
+                  <span className="text-sm text-foreground-muted tabular-nums">
+                    {publishedCount} of {outlets.length} published
+                  </span>
+                )}
+                {report && (
+                  <a
+                    href={report.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-green hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    Download report
+                  </a>
+                )}
+              </div>
             </div>
 
             {outlets.length === 0 ? (
@@ -178,7 +193,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
                           href={outlet.publishedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-gold-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                          className="inline-flex items-center gap-1 text-xs text-green hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                         >
                           View
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />

@@ -34,7 +34,7 @@ export default async function MessagesPage() {
             action={
               <Link
                 href="/dashboard/orders"
-                className="inline-flex items-center px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+                className="inline-flex items-center px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
               >
                 View orders
               </Link>
@@ -51,8 +51,8 @@ export default async function MessagesPage() {
                   href={`/dashboard/orders/${thread.orderId}`}
                   className={`block p-4 sm:p-5 rounded-xl border bg-surface-raised transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                     thread.unreadCount > 0
-                      ? 'border-gold/40'
-                      : 'border-border hover:border-gold/20'
+                      ? 'border-green/40'
+                      : 'border-border hover:border-green/20'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">

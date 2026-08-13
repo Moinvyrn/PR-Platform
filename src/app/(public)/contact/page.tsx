@@ -1,18 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useActionState } from 'react'
 import { Mail, Phone, MapPin, Send, Loader2, CheckCircle } from 'lucide-react'
+import { submitContactForm, type ContactFormField } from '@/lib/actions/support'
+import { idleActionState } from '@/lib/types/action-state'
 
 export default function ContactPage() {
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle')
+  const [state, formAction, pending] = useActionState(submitContactForm, idleActionState)
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setFormState('submitting')
-    // Simulate submission — will be wired to server action in Phase 4
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    setFormState('success')
-  }
+  const errorFor = (f: ContactFormField) => state.fieldErrors?.[f]?.[0]
+  const borderFor = (f: ContactFormField) =>
+    errorFor(f) ? 'border-coral focus:border-coral focus:ring-coral' : 'border-border focus:border-green focus:ring-green'
 
   return (
     <>
@@ -34,24 +32,22 @@ export default function ContactPage() {
           {/* Contact form */}
           <div className="lg:col-span-2">
             <div className="rounded-xl border border-border bg-surface-raised p-6 lg:p-8">
-              {formState === 'success' ? (
+              {state.status === 'success' ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
                   <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-green/10 mb-4">
                     <CheckCircle className="w-7 h-7 text-green" />
                   </div>
                   <h2 className="text-lg font-semibold text-ink mb-2">Message sent!</h2>
-                  <p className="text-sm text-foreground-muted max-w-sm">
-                    Thank you for reaching out. We typically respond within 24 hours on business days.
-                  </p>
-                  <button
-                    onClick={() => setFormState('idle')}
-                    className="mt-6 text-sm font-medium text-gold-dark hover:text-gold transition-colors"
-                  >
-                    Send another message
-                  </button>
+                  <p className="text-sm text-foreground-muted max-w-sm">{state.message}</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form action={formAction} className="space-y-5" noValidate>
+                  {state.status === 'error' && state.formError && !state.fieldErrors && (
+                    <p role="alert" className="px-4 py-3 rounded-lg border border-coral/30 bg-coral-light text-sm text-ink">
+                      {state.formError}
+                    </p>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="contact-name" className="block text-sm font-medium text-ink mb-1.5">
@@ -62,9 +58,11 @@ export default function ContactPage() {
                         id="contact-name"
                         name="name"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
+                        aria-invalid={errorFor('name') ? true : undefined}
+                        className={`w-full px-3.5 py-2.5 rounded-lg border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:ring-1 transition-colors ${borderFor('name')}`}
                         placeholder="Your name"
                       />
+                      {errorFor('name') && <p role="alert" className="mt-1.5 text-sm text-coral">{errorFor('name')}</p>}
                     </div>
                     <div>
                       <label htmlFor="contact-email" className="block text-sm font-medium text-ink mb-1.5">
@@ -75,9 +73,11 @@ export default function ContactPage() {
                         id="contact-email"
                         name="email"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
+                        aria-invalid={errorFor('email') ? true : undefined}
+                        className={`w-full px-3.5 py-2.5 rounded-lg border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:ring-1 transition-colors ${borderFor('email')}`}
                         placeholder="you@example.com"
                       />
+                      {errorFor('email') && <p role="alert" className="mt-1.5 text-sm text-coral">{errorFor('email')}</p>}
                     </div>
                   </div>
 
@@ -90,9 +90,11 @@ export default function ContactPage() {
                       id="contact-subject"
                       name="subject"
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
+                      aria-invalid={errorFor('subject') ? true : undefined}
+                      className={`w-full px-3.5 py-2.5 rounded-lg border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:ring-1 transition-colors ${borderFor('subject')}`}
                       placeholder="How can we help?"
                     />
+                    {errorFor('subject') && <p role="alert" className="mt-1.5 text-sm text-coral">{errorFor('subject')}</p>}
                   </div>
 
                   <div>
@@ -104,17 +106,19 @@ export default function ContactPage() {
                       name="message"
                       required
                       rows={5}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-y"
+                      aria-invalid={errorFor('message') ? true : undefined}
+                      className={`w-full px-3.5 py-2.5 rounded-lg border bg-surface text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none focus:ring-1 transition-colors resize-y ${borderFor('message')}`}
                       placeholder="Tell us more about your inquiry..."
                     />
+                    {errorFor('message') && <p role="alert" className="mt-1.5 text-sm text-coral">{errorFor('message')}</p>}
                   </div>
 
                   <button
                     type="submit"
-                    disabled={formState === 'submitting'}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                    disabled={pending}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {formState === 'submitting' ? (
+                    {pending ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
                         Sending...
@@ -167,7 +171,7 @@ export default function ContactPage() {
                 {info.href ? (
                   <a
                     href={info.href}
-                    className="text-sm font-medium text-gold-dark hover:text-gold transition-colors"
+                    className="text-sm font-medium text-green hover:text-green transition-colors"
                   >
                     {info.value}
                   </a>
@@ -178,9 +182,9 @@ export default function ContactPage() {
             ))}
 
             {/* Response time */}
-            <div className="p-5 rounded-xl border border-gold/20 bg-gold/5">
+            <div className="p-5 rounded-xl border border-green/20 bg-green/5">
               <p className="text-sm font-medium text-ink mb-1">Average response time</p>
-              <p className="text-2xl font-bold text-gold-dark tabular-nums" style={{ fontFamily: 'var(--font-display)' }}>
+              <p className="text-2xl font-bold text-green tabular-nums" style={{ fontFamily: 'var(--font-display)' }}>
                 &lt; 24 hours
               </p>
               <p className="text-xs text-foreground-muted mt-1">During business days (Mon-Fri)</p>

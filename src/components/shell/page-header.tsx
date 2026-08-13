@@ -38,13 +38,13 @@ export function PageHeader({
       )}
 
       {/* Title row */}
-      <div className="flex items-start justify-between gap-4 flex-wrap">
-        <div className="space-y-1 min-w-0">
-          <h1 className="text-2xl font-semibold text-foreground tracking-tight text-balance">
+      <div className="flex items-start justify-between gap-6 flex-wrap">
+        <div className="space-y-1.5 min-w-0">
+          <h1 className="text-[28px] leading-tight font-semibold text-ink tracking-tight text-balance">
             {title}
           </h1>
           {subtitle && (
-            <p className="text-sm text-foreground-muted text-pretty">
+            <p className="text-[15px] text-foreground-muted text-pretty">
               {subtitle}
             </p>
           )}
@@ -52,7 +52,7 @@ export function PageHeader({
 
         {/* Actions */}
         {actions && (
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap pt-1">
             {actions}
           </div>
         )}

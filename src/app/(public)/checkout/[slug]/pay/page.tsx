@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { Building2, CheckCircle2, Copy, Landmark } from 'lucide-react'
 import { getOrderByNumber, getOrderPayments } from '@/lib/dal/orders'
 import { isPaystackConfigured } from '@/lib/payments/paystack'
+import { isFlutterwaveConfigured } from '@/lib/payments/flutterwave'
 import { PayPanel } from '@/components/checkout/pay-panel'
 import { formatCurrency } from '@/lib/utils'
 
@@ -44,6 +45,7 @@ export default async function PayPage({
   const snapshot = order.packageSnapshot as {
     name?: string
     pricing?: { subtotalCents: number; discountCents: number; totalCents: number }
+    priceCentsUsd?: number | null
   }
 
   const isBankTransfer = payment.provider === 'bank_transfer'
@@ -90,6 +92,14 @@ export default async function PayPage({
               {formatCurrency(payment.amountCents, payment.currency)}
             </dd>
           </div>
+          {snapshot.priceCentsUsd && (
+            <div className="flex justify-between gap-4">
+              <dt className="text-foreground-muted">≈ USD equivalent</dt>
+              <dd className="tabular-nums text-foreground-muted">
+                {formatCurrency(snapshot.priceCentsUsd, 'USD', 'en-US')}
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
 
@@ -104,13 +114,18 @@ export default async function PayPage({
           orderNumber={order.orderNumber}
           amountCents={payment.amountCents}
           currency={payment.currency}
-          configured={isPaystackConfigured()}
+          provider={payment.provider === 'flutterwave' ? 'flutterwave' : 'paystack'}
+          configured={
+            payment.provider === 'flutterwave'
+              ? isFlutterwaveConfigured()
+              : isPaystackConfigured()
+          }
         />
       )}
 
       <p className="mt-8 text-sm text-center text-foreground-muted">
         Need help?{' '}
-        <Link href="/contact" className="text-gold-dark hover:underline">
+        <Link href="/contact" className="text-green hover:underline">
           Contact our team
         </Link>{' '}
         and quote your order number.
@@ -174,8 +189,8 @@ function BankTransferInstructions({
         </dl>
       </div>
 
-      <div className="flex items-start gap-3 p-4 rounded-lg border border-gold/30 bg-gold/10 text-sm text-ink">
-        <Building2 className="w-5 h-5 shrink-0 mt-0.5 text-gold-dark" aria-hidden="true" />
+      <div className="flex items-start gap-3 p-4 rounded-lg border border-green/30 bg-green/10 text-sm text-ink">
+        <Building2 className="w-5 h-5 shrink-0 mt-0.5 text-green" aria-hidden="true" />
         <p className="leading-relaxed">
           Use <strong className="font-mono">{orderNumber}</strong> as the transfer
           reference so we can match your payment. We verify transfers manually and
@@ -185,7 +200,7 @@ function BankTransferInstructions({
 
       <Link
         href={`/checkout/success?order=${orderNumber}`}
-        className="w-full inline-flex items-center justify-center px-5 py-3 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="w-full inline-flex items-center justify-center px-5 py-3 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         I&rsquo;ve made the transfer
       </Link>
