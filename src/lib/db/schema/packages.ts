@@ -59,6 +59,7 @@ export const mediaPlatforms = pgTable('media_platforms', {
   logoUrl: text('logo_url'),
   region: text('region'),
   category: text('category'),
+  isActive: boolean('is_active').notNull().default(true),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

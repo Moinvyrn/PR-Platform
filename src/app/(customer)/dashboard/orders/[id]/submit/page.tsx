@@ -41,7 +41,7 @@ export default async function SubmitMaterialsPage({ params }: { params: Params }
       />
 
       {isRevision && (
-        <div className="px-4 py-3 rounded-lg border border-gold/30 bg-gold/10 text-sm text-ink leading-relaxed">
+        <div className="px-4 py-3 rounded-lg border border-green/30 bg-green/10 text-sm text-ink leading-relaxed">
           Our editors asked for changes. Check the messages on your order for what they
           need, then send the updated version here.
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, IBM_Plex_Mono } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
+import { FloatingWhatsAppButton } from '@/components/marketing/floating-whatsapp-button'
 import './globals.css'
 
 // ---------------------------------------------------------------------------
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         */}
         <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
           {children}
+          <FloatingWhatsAppButton />
         </body>
       </html>
     </ClerkProvider>

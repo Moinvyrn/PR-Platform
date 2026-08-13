@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { Check, Clock, Globe, Lock } from 'lucide-react'
 import { getPackageBySlug } from '@/lib/dal/packages'
 import { getCurrentActor } from '@/lib/auth/dal'
+import { getPlatformSettings } from '@/lib/dal/settings'
+import { getUsdToNgnRate, ngnCentsToUsdCents } from '@/lib/currency/exchange-rate'
 import { CheckoutForm } from '@/components/checkout/checkout-form'
 import { formatCurrency } from '@/lib/utils'
 
@@ -22,7 +24,11 @@ export default async function CheckoutPage({ params }: { params: Params }) {
   if (!pkg) notFound()
 
   const actor = await getCurrentActor()
+  const settings = await getPlatformSettings()
+  const usdRate = await getUsdToNgnRate()
   const subtotalCents = pkg.discountedPriceCents ?? pkg.priceCents
+  const priceCentsUsd =
+    usdRate && pkg.currency === 'NGN' ? ngnCentsToUsdCents(subtotalCents, usdRate) : null
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
@@ -67,7 +73,9 @@ export default async function CheckoutPage({ params }: { params: Params }) {
             packageName={pkg.name}
             subtotalCents={subtotalCents}
             currency={pkg.currency}
+            priceCentsUsd={priceCentsUsd}
             actor={actor ? { fullName: actor.fullName, email: actor.email } : null}
+            settings={settings}
           />
         </div>
 
@@ -119,6 +127,11 @@ export default async function CheckoutPage({ params }: { params: Params }) {
             <p className="text-2xl font-bold text-ink tabular-nums">
               {formatCurrency(subtotalCents, pkg.currency)}
             </p>
+            {priceCentsUsd && (
+              <p className="text-sm text-foreground-muted tabular-nums">
+                ≈ {formatCurrency(priceCentsUsd, 'USD', 'en-US')}
+              </p>
+            )}
 
             {pkg.features.length > 0 && (
               <ul className="mt-5 pt-5 border-t border-border space-y-2">
@@ -136,8 +149,8 @@ export default async function CheckoutPage({ params }: { params: Params }) {
 
             <p className="mt-5 pt-5 border-t border-border flex items-start gap-2 text-xs text-foreground-muted leading-relaxed">
               <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-              Payment is processed securely by Paystack. We never store your card
-              details.
+              Payment is processed securely by our payment partners. We never store
+              your card details.
             </p>
           </div>
         </aside>

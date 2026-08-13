@@ -37,7 +37,7 @@ export default async function CustomerDashboardPage() {
         actions={
           <Link
             href="/packages"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             New order
@@ -49,13 +49,13 @@ export default async function CustomerDashboardPage() {
       {needsAction.length > 0 && (
         <section
           aria-labelledby="action-heading"
-          className="p-6 rounded-xl border border-gold/40 bg-gold/10"
+          className="p-6 rounded-xl border border-green/40 bg-green/10"
         >
           <h2
             id="action-heading"
             className="flex items-center gap-2 font-semibold text-ink mb-3"
           >
-            <Upload className="w-5 h-5 text-gold-dark" aria-hidden="true" />
+            <Upload className="w-5 h-5 text-green" aria-hidden="true" />
             {needsAction.length} order{needsAction.length === 1 ? '' : 's'} need
             {needsAction.length === 1 ? 's' : ''} your attention
           </h2>
@@ -93,7 +93,7 @@ export default async function CustomerDashboardPage() {
                   <div className="min-w-0">
                     <Link
                       href={`/dashboard/orders/${order.id}`}
-                      className="block font-medium text-ink truncate hover:text-gold-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+                      className="block font-medium text-ink truncate hover:text-green transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
                     >
                       {order.packageSnapshot?.name ?? 'Order'}
                     </Link>
@@ -106,7 +106,7 @@ export default async function CustomerDashboardPage() {
                   {/* Full-width tap target on phones, inline button from sm up. */}
                   <Link
                     href={cta.href}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 shrink-0 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 shrink-0 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     {needsMaterials && <Upload className="w-4 h-4" aria-hidden="true" />}
                     {cta.label}
@@ -148,7 +148,7 @@ export default async function CustomerDashboardPage() {
           {orders.length > 5 && (
             <Link
               href="/dashboard/orders"
-              className="text-sm font-medium text-gold-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="text-sm font-medium text-green hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               View all
             </Link>
@@ -164,7 +164,7 @@ export default async function CustomerDashboardPage() {
               action={
                 <Link
                   href="/packages"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
                 >
                   Browse packages
                 </Link>
@@ -177,7 +177,7 @@ export default async function CustomerDashboardPage() {
               <li key={order.id}>
                 <Link
                   href={`/dashboard/orders/${order.id}`}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-border bg-surface-raised hover:border-gold/20 hover:shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-border bg-surface-raised hover:border-green/20 hover:shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-3 flex-wrap mb-1">

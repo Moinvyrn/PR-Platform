@@ -7,7 +7,7 @@
  *
  * Run with:  npm run db:seed
  */
-import { eq, inArray, sql } from 'drizzle-orm'
+import { eq, inArray, notInArray, sql } from 'drizzle-orm'
 import { db } from './index'
 import {
   packageCategories,
@@ -35,51 +35,76 @@ const CATEGORIES = [
 
 type PlatformSeed = { name: string; region: string; category: string }
 
+// Sourced from pressdia.com (the client's named reference site) — real outlet
+// names only, no invented placeholders. Categories mirror how Pressdia itself
+// groups its network (African News, Tech, Lifestyle, Women's Media, Music,
+// Film, Crypto, UK, US, and global/premium business coverage).
 const MEDIA_PLATFORMS: PlatformSeed[] = [
   // Nigerian — general news
   { name: 'Punch', region: 'Nigeria', category: 'News' },
   { name: 'Vanguard', region: 'Nigeria', category: 'News' },
-  { name: 'The Guardian Nigeria', region: 'Nigeria', category: 'News' },
-  { name: 'ThisDay', region: 'Nigeria', category: 'News' },
-  { name: 'Premium Times', region: 'Nigeria', category: 'News' },
+  { name: 'Guardian Nigeria', region: 'Nigeria', category: 'News' },
   { name: 'The Nation', region: 'Nigeria', category: 'News' },
-  { name: 'Daily Trust', region: 'Nigeria', category: 'News' },
   { name: 'Leadership', region: 'Nigeria', category: 'News' },
-  { name: 'The Sun Nigeria', region: 'Nigeria', category: 'News' },
-  { name: 'Legit.ng', region: 'Nigeria', category: 'News' },
-  { name: 'Pulse Nigeria', region: 'Nigeria', category: 'Lifestyle' },
-  // Nigerian — business & tech
+  { name: 'ThisDay', region: 'Nigeria', category: 'News' },
   { name: 'BusinessDay', region: 'Nigeria', category: 'Business' },
   { name: 'Nairametrics', region: 'Nigeria', category: 'Business' },
-  { name: 'TechCabal', region: 'Nigeria', category: 'Technology' },
-  { name: 'Techpoint Africa', region: 'Nigeria', category: 'Technology' },
-  // African
-  { name: 'CNBC Africa', region: 'Africa', category: 'Business' },
-  { name: 'African Business', region: 'Africa', category: 'Business' },
-  { name: 'Nation Africa', region: 'Kenya', category: 'News' },
-  { name: 'The Standard', region: 'Kenya', category: 'News' },
-  { name: 'Mail & Guardian', region: 'South Africa', category: 'News' },
-  { name: 'IOL', region: 'South Africa', category: 'News' },
-  { name: 'GhanaWeb', region: 'Ghana', category: 'News' },
-  { name: 'MyJoyOnline', region: 'Ghana', category: 'News' },
-  { name: 'Disrupt Africa', region: 'Africa', category: 'Technology' },
-  // International
+  // African — general & tech
+  { name: 'Crest Africa', region: 'Africa', category: 'News' },
+  { name: 'Techpoint', region: 'Africa', category: 'Technology' },
+  { name: 'TechCabal', region: 'Africa', category: 'Technology' },
+  { name: 'Techeconomy', region: 'Africa', category: 'Technology' },
+  { name: 'Forbes Africa', region: 'Africa', category: 'Business' },
+  // Lifestyle & entertainment (Nigeria)
+  { name: 'Pulse.ng', region: 'Nigeria', category: 'Lifestyle' },
+  { name: 'Linda Ikeji', region: 'Nigeria', category: 'Lifestyle' },
+  { name: 'Bella Naija', region: 'Nigeria', category: 'Lifestyle' },
+  // Women's media
+  { name: 'Marie Claire', region: 'Africa', category: 'Women' },
+  { name: 'She Leads Africa', region: 'Africa', category: 'Women' },
+  { name: 'Guardian Woman', region: 'Africa', category: 'Women' },
+  // Music media
+  { name: 'Naijaloaded', region: 'Nigeria', category: 'Music' },
+  { name: 'Tooxclusive', region: 'Nigeria', category: 'Music' },
+  { name: 'NotJustOk', region: 'Nigeria', category: 'Music' },
+  // Film media
+  { name: 'Nollywire', region: 'Africa', category: 'Film' },
+  { name: 'The Nollywood Reporter', region: 'Africa', category: 'Film' },
+  { name: 'What Kept Me Up', region: 'Africa', category: 'Film' },
+  // Crypto media
+  { name: 'The Crypto Week', region: 'International', category: 'Crypto' },
+  { name: 'The Coins Herald', region: 'International', category: 'Crypto' },
+  { name: 'The Coins Wire', region: 'International', category: 'Crypto' },
+  // UK news
+  { name: 'London Journal', region: 'United Kingdom', category: 'News' },
+  { name: 'Glasgow Report', region: 'United Kingdom', category: 'News' },
+  { name: 'Manchester Times', region: 'United Kingdom', category: 'News' },
+  // US publications
+  { name: 'Texas Today', region: 'United States', category: 'News' },
+  { name: 'Voyage NY', region: 'United States', category: 'News' },
+  { name: 'USA Today', region: 'United States', category: 'News' },
+  { name: 'Market Watch', region: 'United States', category: 'Business' },
+  { name: 'Finance AZ Central', region: 'United States', category: 'Business' },
+  { name: 'The US Times', region: 'United States', category: 'News' },
+  // Premium & global business/news
+  { name: 'Forbes', region: 'International', category: 'Business' },
+  { name: 'Reuters', region: 'International', category: 'News' },
+  { name: 'Bloomberg', region: 'International', category: 'Business' },
   { name: 'Yahoo Finance', region: 'International', category: 'Business' },
+  { name: 'CNBC', region: 'International', category: 'Business' },
+  { name: 'Entrepreneur', region: 'International', category: 'Business' },
   { name: 'Business Insider', region: 'International', category: 'Business' },
-  { name: 'MarketWatch', region: 'United States', category: 'Business' },
-  { name: 'Benzinga', region: 'United States', category: 'Business' },
+  { name: 'Fox News', region: 'International', category: 'News' },
+  { name: 'Google News', region: 'International', category: 'News' },
+  { name: 'NBC', region: 'International', category: 'News' },
+  { name: 'CBS', region: 'International', category: 'News' },
   { name: 'Digital Journal', region: 'International', category: 'News' },
-  { name: 'International Business Times', region: 'International', category: 'Business' },
-  { name: 'AP News', region: 'United States', category: 'News' },
-  { name: 'Street Insider', region: 'United States', category: 'Business' },
-  { name: 'The Independent', region: 'United Kingdom', category: 'News' },
-  { name: 'City AM', region: 'United Kingdom', category: 'Business' },
-  { name: 'Tech Times', region: 'International', category: 'Technology' },
-  { name: 'TechBullion', region: 'International', category: 'Technology' },
-  { name: 'Hackernoon', region: 'International', category: 'Technology' },
-  { name: 'VentureBeat', region: 'United States', category: 'Technology' },
-  { name: 'The Next Web', region: 'International', category: 'Technology' },
-  { name: 'Startup Info', region: 'International', category: 'Technology' },
+  { name: 'Canadian Insider', region: 'International', category: 'Business' },
+  { name: 'The Open News', region: 'International', category: 'News' },
+  { name: 'Verna Magazine', region: 'International', category: 'Lifestyle' },
+  { name: 'All News Buzz', region: 'International', category: 'News' },
+  { name: 'Stars of Entrepreneurship', region: 'International', category: 'Business' },
+  { name: 'Business Shark', region: 'International', category: 'Business' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -338,9 +363,28 @@ async function seedMediaPlatforms() {
     await db.insert(mediaPlatforms).values(missing)
   }
 
+  // Reactivate anything in the curated list that a previous run deactivated.
+  await db.update(mediaPlatforms).set({ isActive: true }).where(inArray(mediaPlatforms.name, names))
+
+  // Outlets left over from an earlier placeholder seed that aren't part of the
+  // curated list are deactivated rather than deleted — any existing package or
+  // order still referencing one keeps working, it just stops showing publicly.
+  const stale = await db
+    .select({ id: mediaPlatforms.id })
+    .from(mediaPlatforms)
+    .where(notInArray(mediaPlatforms.name, names))
+  if (stale.length > 0) {
+    await db
+      .update(mediaPlatforms)
+      .set({ isActive: false })
+      .where(inArray(mediaPlatforms.id, stale.map((s) => s.id)))
+  }
+
   const rows = await db.select().from(mediaPlatforms)
   const byName = new Map(rows.map((r) => [r.name, r.id]))
-  console.log(`  media platforms: ${rows.length} (${missing.length} new)`)
+  console.log(
+    `  media platforms: ${rows.length} (${missing.length} new, ${stale.length} deactivated as stale)`
+  )
   return byName
 }
 

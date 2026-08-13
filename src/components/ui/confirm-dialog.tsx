@@ -137,7 +137,7 @@ export function ConfirmDialog({
   const confirmClasses =
     tone === 'danger'
       ? 'bg-coral text-white hover:bg-coral/90 focus-visible:outline-coral'
-      : 'bg-ink text-paper hover:bg-ink/90 focus-visible:outline-ink'
+      : 'bg-accent text-ink hover:bg-accent/90 focus-visible:outline-accent'
 
   return createPortal(
     <div

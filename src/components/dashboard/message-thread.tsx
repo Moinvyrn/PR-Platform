@@ -53,14 +53,14 @@ export function MessageThread({ orderId, messages, currentActorId, isStaff }: Pr
                 <div
                   className={`max-w-[85%] px-4 py-2.5 rounded-xl text-sm leading-relaxed whitespace-pre-wrap break-words ${
                     message.isInternalNote
-                      ? 'bg-gold/10 border border-gold/30 text-ink'
+                      ? 'bg-green/10 border border-green/30 text-ink'
                       : mine
                         ? 'bg-ink text-paper'
                         : 'bg-surface-muted text-foreground'
                   }`}
                 >
                   {message.isInternalNote && (
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-gold-dark mb-1">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-green mb-1">
                       <Lock className="w-3 h-3" aria-hidden="true" />
                       Internal note — not visible to the customer
                     </span>
@@ -110,7 +110,7 @@ export function MessageThread({ orderId, messages, currentActorId, isStaff }: Pr
               <input
                 type="checkbox"
                 name="isInternalNote"
-                className="w-4 h-4 rounded border-border accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="w-4 h-4 rounded border-border accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               />
               Internal note (staff only)
             </label>
@@ -121,7 +121,7 @@ export function MessageThread({ orderId, messages, currentActorId, isStaff }: Pr
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <Send className="w-4 h-4" aria-hidden="true" />
             {pending ? 'Sending…' : 'Send'}

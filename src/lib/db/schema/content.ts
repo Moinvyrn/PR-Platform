@@ -41,6 +41,7 @@ export const supportTickets = pgTable('support_tickets', {
   customerId: uuid('customer_id').references(() => users.id, {
     onDelete: 'set null',
   }),
+  guestName: text('guest_name'),
   guestEmail: text('guest_email'),
   subject: text('subject').notNull(),
   message: text('message').notNull(),

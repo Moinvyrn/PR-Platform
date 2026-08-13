@@ -31,8 +31,8 @@ export default function RefundPolicyPage() {
           <h2 className="text-xl font-semibold text-ink mb-3">Partial Refund Eligibility</h2>
           <p className="text-sm text-foreground-muted leading-relaxed mb-3">You may be eligible for a partial refund if:</p>
           <ul className="space-y-2 text-sm text-foreground-muted">
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />We are unable to publish on all outlets in your package (refund proportional to unfulfilled outlets)</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Significant delays beyond the stated delivery timeline (assessed case-by-case)</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />We are unable to publish on all outlets in your package (refund proportional to unfulfilled outlets)</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Significant delays beyond the stated delivery timeline (assessed case-by-case)</li>
           </ul>
         </div>
 
@@ -48,7 +48,7 @@ export default function RefundPolicyPage() {
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">How to Request a Refund</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            To request a refund, contact us through the message feature on your order dashboard or email us at <a href="mailto:support@prplatform.com" className="text-gold-dark hover:underline">support@prplatform.com</a> with your order number and reason for the request. Refund requests are reviewed within 3-5 business days. Approved refunds are processed to the original payment method within 7-10 business days.
+            To request a refund, contact us through the message feature on your order dashboard or email us at <a href="mailto:support@prplatform.com" className="text-green hover:underline">support@prplatform.com</a> with your order number and reason for the request. Refund requests are reviewed within 3-5 business days. Approved refunds are processed to the original payment method within 7-10 business days.
           </p>
         </div>
 

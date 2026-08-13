@@ -1,5 +1,6 @@
 import {
   CheckCircle2,
+  Download,
   ExternalLink,
   FileText,
   Mail,
@@ -45,6 +46,7 @@ type Props = {
     createdAt: Date
   }[]
   files: { id: string; fileName: string; fileUrl: string }[]
+  report?: { pdfUrl: string } | null
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   messages: any[]
 }
@@ -66,6 +68,7 @@ export function StaffOrderDetail({
   outlets,
   history,
   files,
+  report,
   messages,
 }: Props) {
   const status = order.status as OrderStatus
@@ -103,10 +106,10 @@ export function StaffOrderDetail({
       {order.extraRequirements && (
         <section
           aria-labelledby="extra-heading"
-          className="flex items-start gap-4 p-5 rounded-xl border border-gold/40 bg-gold/10"
+          className="flex items-start gap-4 p-5 rounded-xl border border-green/40 bg-green/10"
         >
           <Paperclip
-            className="w-6 h-6 text-gold-dark shrink-0 mt-0.5"
+            className="w-6 h-6 text-green shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
@@ -122,7 +125,7 @@ export function StaffOrderDetail({
                 href={`mailto:${customerEmail ?? order.guestEmail ?? ''}?subject=${encodeURIComponent(
                   `Your order ${order.orderNumber} — additional materials`
                 )}`}
-                className="text-gold-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="text-green hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 {customerEmail ?? order.guestEmail ?? 'the customer'}
               </a>{' '}
@@ -189,9 +192,22 @@ export function StaffOrderDetail({
           <section className="p-6 rounded-xl border border-border bg-surface-raised">
             <div className="flex items-baseline justify-between gap-4 mb-2">
               <h2 className="text-base font-semibold text-ink">Outlet fulfilment</h2>
-              <span className="text-sm text-foreground-muted tabular-nums">
-                {publishedCount} of {outlets.length} published
-              </span>
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-foreground-muted tabular-nums">
+                  {publishedCount} of {outlets.length} published
+                </span>
+                {report && (
+                  <a
+                    href={report.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-green hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    Download report
+                  </a>
+                )}
+              </div>
             </div>
 
             {outlets.length === 0 ? (
@@ -271,7 +287,7 @@ export function StaffOrderDetail({
                 </div>
               )}
               {!order.customerId && (
-                <p className="text-xs text-gold-dark font-medium">Guest checkout</p>
+                <p className="text-xs text-green font-medium">Guest checkout</p>
               )}
             </dl>
           </section>

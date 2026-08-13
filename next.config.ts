@@ -1,6 +1,15 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      // Default is 1MB — too small for a submission with a document plus a
+      // few images. Not a true "no limit" (client asked for that), but a
+      // generous ceiling for a typical press kit without the added
+      // complexity of client-direct-to-blob uploads.
+      bodySizeLimit: '25mb',
+    },
+  },
   /**
    * Hosts allowed to reach the dev server.
    *

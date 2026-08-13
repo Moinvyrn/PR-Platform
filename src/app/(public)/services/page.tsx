@@ -85,7 +85,7 @@ export default function ServicesPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 lg:pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((service) => (
-            <div key={service.title} className="flex flex-col p-6 rounded-xl border border-border bg-surface-raised hover:border-gold/20 hover:shadow-sm transition-all duration-300">
+            <div key={service.title} className="flex flex-col p-6 rounded-xl border border-border bg-surface-raised hover:border-green/20 hover:shadow-sm transition-all duration-300">
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-ink/5 mb-4">
                 <service.icon className="w-5 h-5 text-ink" />
               </div>
@@ -93,7 +93,7 @@ export default function ServicesPage() {
               <p className="text-sm text-foreground-muted leading-relaxed mb-4 flex-1">{service.description}</p>
               <Link
                 href={service.href}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-gold-dark transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-green transition-colors"
               >
                 {service.cta}
                 <ArrowRight className="w-3.5 h-3.5" />

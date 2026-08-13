@@ -49,7 +49,7 @@ export function StatusActions({ orderId, transitions }: Props) {
       ? 'bg-green text-white hover:bg-green/90'
       : tone === 'danger'
         ? 'bg-surface-raised border border-coral/40 text-coral hover:bg-coral-light'
-        : 'bg-ink text-paper hover:bg-ink/90'
+        : 'bg-accent text-ink hover:bg-accent/90'
 
   return (
     <div className="space-y-3">

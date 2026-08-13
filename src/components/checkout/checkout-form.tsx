@@ -1,19 +1,46 @@
 'use client'
 
 import { useActionState, useEffect, useId, useRef, useState } from 'react'
-import { Building2, CreditCard, Landmark, Loader2, Tag, X } from 'lucide-react'
+import { Building2, CreditCard, Landmark, Loader2, Tag, Wallet, X } from 'lucide-react'
 import { createOrder, type CheckoutField } from '@/lib/actions/orders'
 import { checkDiscount, type DiscountPreview } from '@/lib/actions/discounts'
 import { idleActionState } from '@/lib/types/action-state'
 import { formatCurrency } from '@/lib/utils'
+import type { PlatformSettings } from '@/lib/dal/settings'
 
 type Props = {
   packageSlug: string
   packageName: string
   subtotalCents: number
   currency: string
+  priceCentsUsd?: number | null
   actor: { fullName: string; email: string } | null
+  settings: PlatformSettings
 }
+
+const PAYMENT_METHODS = [
+  {
+    value: 'paystack' as const,
+    enabled: (s: PlatformSettings) => s.paystackEnabled,
+    icon: CreditCard,
+    label: 'Card or bank (Paystack)',
+    hint: 'Pay instantly. Your order starts as soon as payment clears.',
+  },
+  {
+    value: 'flutterwave' as const,
+    enabled: (s: PlatformSettings) => s.flutterwaveEnabled,
+    icon: Wallet,
+    label: 'Card or bank (Flutterwave)',
+    hint: 'Pay instantly. Your order starts as soon as payment clears.',
+  },
+  {
+    value: 'bank_transfer' as const,
+    enabled: (s: PlatformSettings) => s.bankTransferEnabled,
+    icon: Landmark,
+    label: 'Manual bank transfer',
+    hint: 'We send account details. Your order starts once we confirm receipt.',
+  },
+]
 
 const inputBase =
   'w-full px-3 py-2 text-sm rounded-lg border bg-surface-raised text-foreground placeholder:text-foreground-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
@@ -54,12 +81,16 @@ export function CheckoutForm({
   packageName,
   subtotalCents,
   currency,
+  priceCentsUsd,
   actor,
+  settings,
 }: Props) {
   const [state, formAction, pending] = useActionState(createOrder, idleActionState)
   const formRef = useRef<HTMLFormElement>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
   const uid = useId()
+
+  const enabledMethods = PAYMENT_METHODS.filter((m) => m.enabled(settings))
 
   // Discount is previewed via its own action so the customer sees the real
   // total before committing. The order action re-validates it server-side.
@@ -226,14 +257,14 @@ export function CheckoutForm({
             {SUBMISSION_OPTIONS.map((option, index) => (
               <label
                 key={option.value}
-                className="flex items-start gap-3 p-3 rounded-lg border border-border cursor-pointer hover:bg-surface-muted transition-colors has-[:checked]:border-gold/50 has-[:checked]:bg-gold/5"
+                className="flex items-start gap-3 p-3 rounded-lg border border-border cursor-pointer hover:bg-surface-muted transition-colors has-[:checked]:border-green/50 has-[:checked]:bg-green/5"
               >
                 <input
                   type="radio"
                   name="submissionType"
                   value={option.value}
                   defaultChecked={index === 0}
-                  className="mt-0.5 w-4 h-4 accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="mt-0.5 w-4 h-4 accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 />
                 <span>
                   <span className="block text-sm font-medium text-foreground">
@@ -310,7 +341,7 @@ export function CheckoutForm({
         </div>
 
         {/* Catch-all for anything this form cannot accept. */}
-        <div className="p-4 rounded-lg border border-gold/40 bg-gold/5">
+        <div className="p-4 rounded-lg border border-green/40 bg-green/5">
           <label
             htmlFor={`${uid}-extra`}
             className="block text-sm font-medium text-foreground mb-1"
@@ -409,44 +440,37 @@ export function CheckoutForm({
       <fieldset className="space-y-4 p-6 rounded-xl border border-border bg-surface-raised">
         <legend className="px-2 text-sm font-semibold text-ink">Payment method</legend>
 
-        <div className="space-y-2" data-field="paymentMethod" tabIndex={-1}>
-          <label className="flex items-start gap-3 p-4 rounded-lg border border-border cursor-pointer hover:bg-surface-muted transition-colors has-[:checked]:border-gold/50 has-[:checked]:bg-gold/5">
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="paystack"
-              defaultChecked
-              className="mt-0.5 w-4 h-4 accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-            />
-            <span className="flex-1">
-              <span className="flex items-center gap-2 text-sm font-medium text-foreground">
-                <CreditCard className="w-4 h-4" aria-hidden="true" />
-                Card or bank (Paystack)
-              </span>
-              <span className="block text-sm text-foreground-muted mt-0.5">
-                Pay instantly. Your order starts as soon as payment clears.
-              </span>
-            </span>
-          </label>
-
-          <label className="flex items-start gap-3 p-4 rounded-lg border border-border cursor-pointer hover:bg-surface-muted transition-colors has-[:checked]:border-gold/50 has-[:checked]:bg-gold/5">
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="bank_transfer"
-              className="mt-0.5 w-4 h-4 accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-            />
-            <span className="flex-1">
-              <span className="flex items-center gap-2 text-sm font-medium text-foreground">
-                <Landmark className="w-4 h-4" aria-hidden="true" />
-                Manual bank transfer
-              </span>
-              <span className="block text-sm text-foreground-muted mt-0.5">
-                We send account details. Your order starts once we confirm receipt.
-              </span>
-            </span>
-          </label>
-        </div>
+        {enabledMethods.length === 0 ? (
+          <p className="text-sm text-coral">
+            No payment method is available right now. Please contact us to complete your order.
+          </p>
+        ) : (
+          <div className="space-y-2" data-field="paymentMethod" tabIndex={-1}>
+            {enabledMethods.map((method, index) => (
+              <label
+                key={method.value}
+                className="flex items-start gap-3 p-4 rounded-lg border border-border cursor-pointer hover:bg-surface-muted transition-colors has-[:checked]:border-green/50 has-[:checked]:bg-green/5"
+              >
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value={method.value}
+                  defaultChecked={index === 0}
+                  className="mt-0.5 w-4 h-4 accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                />
+                <span className="flex-1">
+                  <span className="flex items-center gap-2 text-sm font-medium text-foreground">
+                    <method.icon className="w-4 h-4" aria-hidden="true" />
+                    {method.label}
+                  </span>
+                  <span className="block text-sm text-foreground-muted mt-0.5">
+                    {method.hint}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        )}
         <FieldError id={`${uid}-paymentMethod-error`} message={errorFor('paymentMethod')} />
       </fieldset>
 
@@ -473,12 +497,20 @@ export function CheckoutForm({
               {formatCurrency(totalCents, currency)}
             </dd>
           </div>
+          {priceCentsUsd && (
+            <div className="flex justify-between gap-4">
+              <dt className="text-foreground-muted">≈ USD equivalent</dt>
+              <dd className="tabular-nums text-foreground-muted">
+                {formatCurrency(priceCentsUsd, 'USD', 'en-US')}
+              </dd>
+            </div>
+          )}
         </dl>
 
         <button
           type="submit"
-          disabled={pending}
-          className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          disabled={pending || enabledMethods.length === 0}
+          className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           {pending && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
           {pending ? 'Creating your order…' : `Continue to payment`}

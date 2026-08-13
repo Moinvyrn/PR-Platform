@@ -4,6 +4,7 @@ import { StaffOrderDetail } from '@/components/admin/orders/staff-order-detail'
 import { requireActor } from '@/lib/auth/dal'
 import { getOrderForStaff } from '@/lib/dal/admin-orders'
 import { getOrderDetailForActor, getOrderMessages } from '@/lib/dal/customer-orders'
+import { getPublicationReport } from '@/lib/dal/orders'
 
 type Params = Promise<{ id: string }>
 
@@ -21,9 +22,10 @@ export default async function StaffOrderDetailPage({ params }: { params: Params 
   const record = await getOrderForStaff(id, actor)
   if (!record) notFound()
 
-  const [detail, messages] = await Promise.all([
+  const [detail, messages, report] = await Promise.all([
     getOrderDetailForActor(id, actor),
     getOrderMessages(id, actor),
+    record.order.status === 'completed' ? getPublicationReport(id) : null,
   ])
   if (!detail) notFound()
 
@@ -40,6 +42,7 @@ export default async function StaffOrderDetailPage({ params }: { params: Params 
       outlets={detail.outlets}
       history={detail.history}
       files={detail.files}
+      report={report}
       messages={messages}
     />
   )

@@ -39,8 +39,9 @@ export function PublicNavbar() {
             </span>
           </Link>
 
-          {/* Desktop navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Desktop navigation — needs lg: (not md:), 6 links + auth actions
+              don't fit at 768px tablet width without wrapping mid-label. */}
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href || pathname.startsWith(link.href + '/')
               return (
@@ -61,11 +62,11 @@ export function PublicNavbar() {
           </div>
 
           {/* Auth actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             {isSignedIn ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
               >
                 Dashboard
                 <ArrowRight className="w-4 h-4" />
@@ -80,7 +81,7 @@ export function PublicNavbar() {
                 </Link>
                 <Link
                   href="/packages"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
@@ -92,7 +93,7 @@ export function PublicNavbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg text-foreground-muted hover:bg-surface-muted transition-colors"
+            className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg text-foreground-muted hover:bg-surface-muted transition-colors"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -102,7 +103,7 @@ export function PublicNavbar() {
 
         {/* Mobile navigation */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-border py-4 space-y-1 animate-in slide-in-from-top-2 duration-200">
+          <div className="lg:hidden border-t border-border py-4 space-y-1 animate-in slide-in-from-top-2 duration-200">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href || pathname.startsWith(link.href + '/')
               return (
@@ -126,7 +127,7 @@ export function PublicNavbar() {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg"
                 >
                   Dashboard
                 </Link>
@@ -142,7 +143,7 @@ export function PublicNavbar() {
                   <Link
                     href="/packages"
                     onClick={() => setMobileOpen(false)}
-                    className="block text-center w-full px-4 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg"
+                    className="block text-center w-full px-4 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg"
                   >
                     Get Started
                   </Link>

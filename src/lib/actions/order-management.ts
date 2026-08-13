@@ -20,6 +20,7 @@ import {
   type OutletStatus,
 } from '@/lib/workflow/transitions'
 import { notifyOrderStatus } from '@/lib/email/notifications'
+import { generatePublicationReport } from '@/lib/reports/generate'
 import {
   type ActionState,
   fieldErrorState,
@@ -135,6 +136,14 @@ export async function changeOrderStatus(
   // it would keep showing on the dashboard as money awaiting confirmation.
   const closesOutPayment = toStatus === 'cancelled'
 
+  // A manual "Confirm payment" click — the only way bank transfers ever get
+  // confirmed, and also usable as an override for other providers — must
+  // settle the payment row itself. Without this the order moves forward but
+  // the payment stays `pending` forever, which both keeps nagging the
+  // dashboard about money already collected and undercounts real revenue
+  // (grossCents only sums `successful` payments).
+  const settlesPayment = toStatus === 'payment_received'
+
   try {
     await db.batch([
       db.update(orders).set({ status: toStatus }).where(eq(orders.id, orderId)),
@@ -144,6 +153,17 @@ export async function changeOrderStatus(
             db
               .update(payments)
               .set({ status: 'failed' })
+              .where(
+                and(eq(payments.orderId, orderId), eq(payments.status, 'pending'))
+              ),
+          ]
+        : []),
+
+      ...(settlesPayment
+        ? [
+            db
+              .update(payments)
+              .set({ status: 'successful', verifiedAt: new Date() })
               .where(
                 and(eq(payments.orderId, orderId), eq(payments.status, 'pending'))
               ),
@@ -178,6 +198,13 @@ export async function changeOrderStatus(
 
   // The client requires every update to reach the customer by email.
   await notifyOrderStatus(orderId, toStatus, note)
+
+  // Fire-and-forget, same as the email above — a slow render/upload must
+  // never block the status change itself. The customer may need to refresh
+  // to see the download link appear a few seconds later.
+  if (toStatus === 'completed') {
+    void generatePublicationReport(orderId)
+  }
 
   revalidateOrder(orderId)
   return successState<'note'>(`Order moved to "${transition.label}".`)

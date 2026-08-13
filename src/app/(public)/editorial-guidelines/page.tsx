@@ -22,20 +22,20 @@ export default function EditorialGuidelinesPage() {
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">Content Standards</h2>
           <ul className="space-y-2 text-sm text-foreground-muted">
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Press releases must be factual and verifiable. Claims should be supported by data or quotes from authorized spokespersons.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Content must be original and not previously published elsewhere. Duplicate content will be flagged during review.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Releases should be newsworthy — product launches, company milestones, partnerships, funding rounds, events, or expert commentary.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Promotional or overtly sales-focused content will be returned for revision to match editorial tone.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Press releases must be factual and verifiable. Claims should be supported by data or quotes from authorized spokespersons.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Content must be original and not previously published elsewhere. Duplicate content will be flagged during review.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Releases should be newsworthy — product launches, company milestones, partnerships, funding rounds, events, or expert commentary.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Promotional or overtly sales-focused content will be returned for revision to match editorial tone.</li>
           </ul>
         </div>
 
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">Formatting Requirements</h2>
           <ul className="space-y-2 text-sm text-foreground-muted">
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Headline: Clear, concise, and under 80 characters. Avoid ALL CAPS or excessive punctuation.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Body: 400-800 words recommended. Include a strong lead paragraph, supporting details, at least one direct quote, and a boilerplate.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Images: High-resolution (minimum 1200x800px), relevant to the content. Include captions and credits where applicable.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />Links: Include one website link. Additional links may be accepted depending on the outlet.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Headline: Clear, concise, and under 80 characters. Avoid ALL CAPS or excessive punctuation.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Body: 400-800 words recommended. Include a strong lead paragraph, supporting details, at least one direct quote, and a boilerplate.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Images: High-resolution (minimum 1200x800px), relevant to the content. Include captions and credits where applicable.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />Links: Include one website link. Additional links may be accepted depending on the outlet.</li>
           </ul>
         </div>
 

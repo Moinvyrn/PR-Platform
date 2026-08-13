@@ -14,7 +14,7 @@ export default function PressReleaseWritingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold-dark text-xs font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green/10 border border-green/20 text-green text-xs font-medium mb-6">
               <PenTool className="w-3.5 h-3.5" />
               Writing Service
             </div>
@@ -26,7 +26,7 @@ export default function PressReleaseWritingPage() {
             </p>
             <Link
               href="/packages"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper text-sm font-semibold rounded-lg hover:bg-ink/90 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all"
             >
               View Packages
               <ArrowRight className="w-4 h-4" />

@@ -14,8 +14,8 @@ export const ORDER_STATUS_DISPLAY = {
   pending_payment: {
     label: 'Awaiting Payment',
     customerLabel: 'Complete your payment to get started',
-    className: 'border-amber-200 bg-amber-50 text-amber-700',
-    dotColor: 'bg-amber-500',
+    className: 'border-orange-200 bg-orange-50 text-orange-700',
+    dotColor: 'bg-orange-500',
   },
   payment_received: {
     label: 'Payment Confirmed',
@@ -100,7 +100,7 @@ export type OrderStatusKey = keyof typeof ORDER_STATUS_DISPLAY
 export const PAYMENT_STATUS_DISPLAY = {
   pending: {
     label: 'Pending',
-    className: 'border-amber-200 bg-amber-50 text-amber-700',
+    className: 'border-orange-200 bg-orange-50 text-orange-700',
   },
   successful: {
     label: 'Successful',
@@ -123,7 +123,7 @@ export const PAYMENT_STATUS_DISPLAY = {
 export const OUTLET_STATUS_DISPLAY = {
   pending: {
     label: 'Pending',
-    className: 'border-amber-200 bg-amber-50 text-amber-700',
+    className: 'border-orange-200 bg-orange-50 text-orange-700',
   },
   submitted: {
     label: 'Submitted',
@@ -166,7 +166,7 @@ export const BLOG_STATUS_DISPLAY = {
   },
   unpublished: {
     label: 'Unpublished',
-    className: 'border-amber-200 bg-amber-50 text-amber-700',
+    className: 'border-orange-200 bg-orange-50 text-orange-700',
   },
 } as const
 
@@ -212,7 +212,7 @@ export const ROLE_DISPLAY = {
   },
   media_partner: {
     label: 'Media Partner',
-    className: 'border-amber-200 bg-amber-50 text-amber-700',
+    className: 'border-orange-200 bg-orange-50 text-orange-700',
   },
 } as const
 

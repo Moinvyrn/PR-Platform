@@ -1,10 +1,9 @@
 'use client'
 
 import type { Metadata } from 'next'
-import { useState } from 'react'
-import { ChevronDown, HelpCircle } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { HelpCircle } from 'lucide-react'
 import Link from 'next/link'
+import { AccordionGroup, AccordionItem } from '@/components/ui/accordion'
 
 // ---------------------------------------------------------------------------
 // FAQ — Accordion component
@@ -85,43 +84,14 @@ const FAQ_SECTIONS = [
   },
 ]
 
-function AccordionItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <div className="border-b border-border last:border-0">
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex items-start justify-between gap-4 w-full py-5 text-left group"
-        aria-expanded={open}
-      >
-        <span className="text-sm font-medium text-ink group-hover:text-gold-dark transition-colors">
-          {question}
-        </span>
-        <ChevronDown
-          className={cn(
-            'w-4 h-4 text-foreground-muted shrink-0 mt-0.5 transition-transform duration-200',
-            open && 'rotate-180'
-          )}
-        />
-      </button>
-      {open && (
-        <div className="pb-5 pr-8 animate-in slide-in-from-top-1 duration-200">
-          <p className="text-sm text-foreground-muted leading-relaxed">{answer}</p>
-        </div>
-      )}
-    </div>
-  )
-}
-
 export default function FAQPage() {
   return (
     <>
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-gold/10 mx-auto mb-6">
-            <HelpCircle className="w-6 h-6 text-gold-dark" />
+          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-green/10 mx-auto mb-6">
+            <HelpCircle className="w-6 h-6 text-green" />
           </div>
           <h1 className="text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-tight mb-6" style={{ fontFamily: 'var(--font-display)' }}>
             Frequently Asked Questions
@@ -138,11 +108,13 @@ export default function FAQPage() {
           {FAQ_SECTIONS.map((section) => (
             <div key={section.title}>
               <h2 className="text-lg font-semibold text-ink mb-2">{section.title}</h2>
-              <div className="rounded-xl border border-border bg-surface-raised px-6">
+              <AccordionGroup>
                 {section.items.map((item) => (
-                  <AccordionItem key={item.question} question={item.question} answer={item.answer} />
+                  <AccordionItem key={item.question} title={item.question}>
+                    {item.answer}
+                  </AccordionItem>
                 ))}
-              </div>
+              </AccordionGroup>
             </div>
           ))}
         </div>
@@ -155,7 +127,7 @@ export default function FAQPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
           >
             Contact Us
           </Link>

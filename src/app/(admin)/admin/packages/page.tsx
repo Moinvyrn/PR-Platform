@@ -11,6 +11,7 @@ import {
   type PackageSort,
   type PackageStatusFilter,
 } from '@/lib/dal/packages'
+import { getUsdToNgnRate, ngnCentsToUsdCents } from '@/lib/currency/exchange-rate'
 import { formatCurrency } from '@/lib/utils'
 import { PackageFilters } from '@/components/admin/packages/package-filters'
 import { PackageRowActions } from '@/components/admin/packages/package-row-actions'
@@ -48,10 +49,11 @@ export default async function AdminPackagesPage({
   const status = pick(params.status, STATUSES, 'active')
   const sort = pick(params.sort, SORTS, 'name')
 
-  const [rows, categories, counts] = await Promise.all([
+  const [rows, categories, counts, usdRate] = await Promise.all([
     getPackages({ search, categorySlug: category, status, sort, includeArchived: true }),
     getCategories(),
     getPackageCounts(),
+    getUsdToNgnRate(),
   ])
 
   const isFiltered = search.trim() !== '' || category !== 'all' || status !== 'active'
@@ -64,7 +66,7 @@ export default async function AdminPackagesPage({
         actions={
           <Link
             href="/admin/packages/new"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-accent text-ink text-sm font-semibold rounded-lg shadow-sm hover:bg-accent/90 hover:shadow transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <Plus className="w-4 h-4" />
             New package
@@ -81,10 +83,10 @@ export default async function AdminPackagesPage({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col p-4 rounded-xl border border-border bg-surface-raised"
+            className="flex flex-col p-4 rounded-xl border border-border bg-surface-raised shadow-xs"
           >
             <dt className="text-sm text-foreground-muted">{stat.label}</dt>
-            <dd className="text-2xl font-semibold text-ink tabular-nums mt-0.5">
+            <dd className="text-[26px] leading-tight font-semibold text-ink tabular-nums mt-1">
               {stat.value}
             </dd>
           </div>
@@ -120,7 +122,7 @@ export default async function AdminPackagesPage({
               ) : (
                 <Link
                   href="/admin/packages/new"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                   New package
@@ -142,14 +144,14 @@ export default async function AdminPackagesPage({
                 <div className="flex items-start gap-2 min-w-0">
                   {pkg.isFeatured && (
                     <Star
-                      className="w-4 h-4 text-gold fill-gold shrink-0 mt-0.5"
+                      className="w-4 h-4 text-green fill-green shrink-0 mt-0.5"
                       aria-label="Marked popular"
                     />
                   )}
                   <div className="min-w-0">
                     <Link
                       href={`/admin/packages/${pkg.id}/edit`}
-                      className="font-medium text-ink hover:text-gold-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+                      className="font-medium text-ink hover:text-green transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
                     >
                       {pkg.name}
                     </Link>
@@ -179,6 +181,15 @@ export default async function AdminPackagesPage({
                       pkg.discountedPriceCents ?? pkg.priceCents,
                       pkg.currency
                     )}
+                    {usdRate && pkg.currency === 'NGN' && (
+                      <span className="block text-xs text-foreground-muted font-normal">
+                        ≈ {formatCurrency(
+                          ngnCentsToUsdCents(pkg.discountedPriceCents ?? pkg.priceCents, usdRate),
+                          'USD',
+                          'en-US'
+                        )}
+                      </span>
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -196,7 +207,7 @@ export default async function AdminPackagesPage({
           ))}
         </ul>
 
-        <div className="hidden md:block rounded-xl border border-border bg-surface-raised overflow-hidden">
+        <div className="hidden md:block rounded-xl border border-border bg-surface-raised shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <caption className="sr-only">
@@ -204,11 +215,11 @@ export default async function AdminPackagesPage({
               </caption>
               <thead>
                 <tr className="border-b border-border bg-surface-muted/40 text-left">
-                  <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Package</th>
-                  <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Category</th>
-                  <th scope="col" className="px-4 py-3 font-medium text-foreground-muted text-right">Price</th>
-                  <th scope="col" className="px-4 py-3 font-medium text-foreground-muted text-right">Outlets</th>
-                  <th scope="col" className="px-4 py-3 font-medium text-foreground-muted">Status</th>
+                  <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Package</th>
+                  <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Category</th>
+                  <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted text-right">Price</th>
+                  <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted text-right">Outlets</th>
+                  <th scope="col" className="px-4 py-3 font-medium text-xs uppercase tracking-wide text-foreground-muted">Status</th>
                   <th scope="col" className="px-4 py-3 font-medium text-foreground-muted text-right">
                     <span className="sr-only">Actions</span>
                   </th>
@@ -224,14 +235,14 @@ export default async function AdminPackagesPage({
                       <div className="flex items-start gap-2">
                         {pkg.isFeatured && (
                           <Star
-                            className="w-4 h-4 text-gold fill-gold shrink-0 mt-0.5"
+                            className="w-4 h-4 text-green fill-green shrink-0 mt-0.5"
                             aria-label="Marked popular"
                           />
                         )}
                         <div className="min-w-0">
                           <Link
                             href={`/admin/packages/${pkg.id}/edit`}
-                            className="font-medium text-ink hover:text-gold-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+                            className="font-medium text-ink hover:text-green transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
                           >
                             {pkg.name}
                           </Link>
@@ -257,6 +268,15 @@ export default async function AdminPackagesPage({
                       ) : (
                         <span className="font-medium text-ink">
                           {formatCurrency(pkg.priceCents, pkg.currency)}
+                        </span>
+                      )}
+                      {usdRate && pkg.currency === 'NGN' && (
+                        <span className="block text-xs text-foreground-muted">
+                          ≈ {formatCurrency(
+                            ngnCentsToUsdCents(pkg.discountedPriceCents ?? pkg.priceCents, usdRate),
+                            'USD',
+                            'en-US'
+                          )}
                         </span>
                       )}
                     </td>
@@ -301,7 +321,7 @@ function StatusPill({
   }
   if (!pkg.isActive) {
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/20 text-gold-dark text-xs font-medium">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-medium">
         Hidden
       </span>
     )

@@ -26,7 +26,7 @@ export default function PrAgenciesPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper text-sm font-semibold rounded-lg hover:bg-ink/90 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all"
             >
               Talk to Partnerships
               <ArrowRight className="w-4 h-4" />
@@ -42,8 +42,8 @@ export default function PrAgenciesPage() {
               { icon: CheckCircle, title: 'Priority Processing', description: 'Agency orders are prioritized in our editorial queue for faster turnaround times.' },
             ].map((benefit) => (
               <div key={benefit.title} className="flex gap-4 p-4 rounded-xl border border-border bg-surface-raised">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gold/10 shrink-0">
-                  <benefit.icon className="w-5 h-5 text-gold-dark" />
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green/10 shrink-0">
+                  <benefit.icon className="w-5 h-5 text-green" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-ink mb-0.5">{benefit.title}</h3>

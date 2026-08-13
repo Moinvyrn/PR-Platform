@@ -21,21 +21,21 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-xl font-semibold text-ink mb-3">Information We Collect</h2>
           <p className="text-sm text-foreground-muted leading-relaxed mb-3">We collect information in the following ways:</p>
           <ul className="space-y-2 text-sm text-foreground-muted">
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" /><strong className="text-foreground">Account information:</strong> Name, email address, phone number, and business information when you create an account or place an order.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" /><strong className="text-foreground">Order data:</strong> Press release content, uploaded files, payment information (processed securely via Paystack — we do not store card details), and order history.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" /><strong className="text-foreground">Usage data:</strong> Browser type, IP address, pages visited, and interaction patterns collected through cookies and analytics tools.</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" /><strong className="text-foreground">Communications:</strong> Messages sent through our contact form, order messaging system, or email.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" /><strong className="text-foreground">Account information:</strong> Name, email address, phone number, and business information when you create an account or place an order.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" /><strong className="text-foreground">Order data:</strong> Press release content, uploaded files, payment information (processed securely via Paystack — we do not store card details), and order history.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" /><strong className="text-foreground">Usage data:</strong> Browser type, IP address, pages visited, and interaction patterns collected through cookies and analytics tools.</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" /><strong className="text-foreground">Communications:</strong> Messages sent through our contact form, order messaging system, or email.</li>
           </ul>
         </div>
 
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">How We Use Your Information</h2>
           <ul className="space-y-2 text-sm text-foreground-muted">
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />To process and fulfill your orders</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />To communicate with you about your orders and account</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />To send transactional emails (order confirmations, status updates, reports)</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />To improve our platform and services</li>
-            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />To comply with legal obligations</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />To process and fulfill your orders</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />To communicate with you about your orders and account</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />To send transactional emails (order confirmations, status updates, reports)</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />To improve our platform and services</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-green mt-1.5 shrink-0" />To comply with legal obligations</li>
           </ul>
         </div>
 
@@ -49,14 +49,14 @@ export default function PrivacyPolicyPage() {
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">Your Rights</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            You have the right to access, correct, or delete your personal information. You can update your account details from your dashboard or contact us at <a href="mailto:privacy@prplatform.com" className="text-gold-dark hover:underline">privacy@prplatform.com</a> to request data deletion.
+            You have the right to access, correct, or delete your personal information. You can update your account details from your dashboard or contact us at <a href="mailto:privacy@prplatform.com" className="text-green hover:underline">privacy@prplatform.com</a> to request data deletion.
           </p>
         </div>
 
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">Contact</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            For privacy-related inquiries, contact us at <a href="mailto:privacy@prplatform.com" className="text-gold-dark hover:underline">privacy@prplatform.com</a>.
+            For privacy-related inquiries, contact us at <a href="mailto:privacy@prplatform.com" className="text-green hover:underline">privacy@prplatform.com</a>.
           </p>
         </div>
 

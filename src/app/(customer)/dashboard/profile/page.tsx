@@ -93,7 +93,7 @@ export default async function ProfilePage() {
 
         <Link
           href="/dashboard/orders"
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-green hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           View all orders
           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

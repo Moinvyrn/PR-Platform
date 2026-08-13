@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, Check, Clock, Globe, ShieldCheck, Tag } from 'lucide-react'
 import { getPackageBySlug, getPackages } from '@/lib/dal/packages'
+import { getUsdToNgnRate, ngnCentsToUsdCents } from '@/lib/currency/exchange-rate'
 import { formatCurrency } from '@/lib/utils'
 
 type Params = Promise<{ slug: string }>
@@ -34,9 +35,12 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
   const pkg = await getPackageBySlug(slug)
   if (!pkg) notFound()
 
-  const related = (await getPackages({ categorySlug: pkg.categorySlug ?? 'all', sort: 'price_asc' }))
-    .filter((p) => p.id !== pkg.id)
-    .slice(0, 3)
+  const [related, usdRate] = await Promise.all([
+    getPackages({ categorySlug: pkg.categorySlug ?? 'all', sort: 'price_asc' }).then((all) =>
+      all.filter((p) => p.id !== pkg.id).slice(0, 3)
+    ),
+    getUsdToNgnRate(),
+  ])
 
   const savings = pkg.discountedPriceCents
     ? pkg.priceCents - pkg.discountedPriceCents
@@ -77,7 +81,7 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
           <div className="lg:col-span-2 space-y-10 order-2 lg:order-1">
             <header>
               {pkg.isFeatured && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/20 text-gold-dark text-xs font-medium mb-4">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green/10 border border-green/20 text-green text-xs font-medium mb-4">
                   Popular
                 </span>
               )}
@@ -185,12 +189,21 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
                           {outlets.map((outlet) => (
                             <li
                               key={outlet.id}
-                              className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-surface-raised text-sm text-foreground"
+                              className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-border bg-surface-raised text-sm text-foreground"
                             >
-                              <span
-                                className="w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                                aria-hidden="true"
-                              />
+                              {outlet.logoUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element -- admin-supplied URL, arbitrary host
+                                <img
+                                  src={outlet.logoUrl}
+                                  alt=""
+                                  className="w-5 h-5 rounded object-contain shrink-0"
+                                />
+                              ) : (
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-green shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
                               <span className="truncate">{outlet.name}</span>
                             </li>
                           ))}
@@ -248,12 +261,21 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
                     {formatCurrency(pkg.priceCents, pkg.currency)}
                   </span>
                 )}
+                {usdRate && pkg.currency === 'NGN' && (
+                  <p className="text-sm text-foreground-muted tabular-nums">
+                    ≈ {formatCurrency(
+                      ngnCentsToUsdCents(pkg.discountedPriceCents ?? pkg.priceCents, usdRate),
+                      'USD',
+                      'en-US'
+                    )}
+                  </p>
+                )}
                 <p className="mt-1 text-sm text-foreground-muted">One-time payment</p>
               </div>
 
               <Link
                 href={`/checkout/${pkg.slug}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 Order this package
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -284,7 +306,7 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
 
               <p className="mt-5 pt-5 border-t border-border text-xs text-foreground-muted leading-relaxed">
                 Questions before ordering?{' '}
-                <Link href="/contact" className="text-gold-dark hover:underline">
+                <Link href="/contact" className="text-green hover:underline">
                   Talk to our team
                 </Link>
                 .
@@ -308,7 +330,7 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
                 <Link
                   key={p.id}
                   href={`/packages/${p.slug}`}
-                  className="flex flex-col p-5 rounded-xl border border-border bg-surface-raised hover:border-gold/30 hover:shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="flex flex-col p-5 rounded-xl border border-border bg-surface-raised hover:border-green/30 hover:shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <h3 className="font-semibold text-ink mb-1">{p.name}</h3>
                   <p className="text-sm text-foreground-muted flex-1 line-clamp-2 mb-3">
@@ -317,6 +339,15 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
                   <span className="text-lg font-bold text-ink tabular-nums">
                     {formatCurrency(p.discountedPriceCents ?? p.priceCents, p.currency)}
                   </span>
+                  {usdRate && p.currency === 'NGN' && (
+                    <span className="text-xs text-foreground-muted tabular-nums">
+                      ≈ {formatCurrency(
+                        ngnCentsToUsdCents(p.discountedPriceCents ?? p.priceCents, usdRate),
+                        'USD',
+                        'en-US'
+                      )}
+                    </span>
+                  )}
                 </Link>
               ))}
             </div>

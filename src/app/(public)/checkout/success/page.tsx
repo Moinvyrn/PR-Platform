@@ -142,7 +142,7 @@ export default async function CheckoutSuccessPage({
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
           href="/dashboard"
-          className="px-5 py-2.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="px-5 py-2.5 bg-accent text-ink text-sm font-medium rounded-lg hover:bg-accent/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Go to dashboard
         </Link>
@@ -156,7 +156,7 @@ export default async function CheckoutSuccessPage({
 
       <p className="mt-6 text-sm text-center text-foreground-muted">
         Keep your order number handy —{' '}
-        <Link href="/contact" className="text-gold-dark hover:underline">
+        <Link href="/contact" className="text-green hover:underline">
           contact us
         </Link>{' '}
         if you have questions.

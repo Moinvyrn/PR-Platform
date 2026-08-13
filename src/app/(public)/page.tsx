@@ -1,5 +1,41 @@
 import Link from 'next/link'
-import { ArrowRight, Zap, Shield, BarChart3, Globe, Radio, ChevronRight, Star, Users, FileText } from 'lucide-react'
+import { ArrowRight, Zap, Shield, BarChart3, Globe, Radio, ChevronRight, Star, Users, FileText, CheckCircle2, TrendingUp } from 'lucide-react'
+import { OutletMarquee } from '@/components/marketing/outlet-marquee'
+import { OutletOrbit } from '@/components/marketing/outlet-orbit'
+import { AccordionGroup, AccordionItem } from '@/components/ui/accordion'
+
+const FEATURE_REASONS = [
+  {
+    title: 'Instant third-party credibility',
+    description:
+      'A press release on your own site is a claim. The same story on Forbes, Reuters, or Vanguard is evidence — readers trust an outlet’s judgment more than a brand’s.',
+  },
+  {
+    title: 'Backlinks that compound in search',
+    description:
+      'Every published article links back to you from a real news domain. That adds up over time, helping your brand surface higher for the searches that matter.',
+  },
+  {
+    title: 'A shareable proof point',
+    description:
+      'A live article you can send an investor, partner, or customer carries more weight than a screenshot or a line on your website — and it stays online after the news cycle passes.',
+  },
+  {
+    title: 'Reach beyond your own audience',
+    description:
+      'Your story reaches people who follow the outlet, not just people who already follow you — the whole point of earned media over just posting it yourself.',
+  },
+  {
+    title: 'One clean record for later',
+    description:
+      'Every campaign ends with a report listing every live link. Months later, it’s still there — easy to reference, cite, or forward.',
+  },
+  {
+    title: 'Momentum for what comes next',
+    description:
+      'A track record of real placements makes the next journalist, investor, or partner take your outreach more seriously than a brand with no coverage history.',
+  },
+]
 
 // ---------------------------------------------------------------------------
 // Homepage — Architecture spec Section 5
@@ -10,62 +46,101 @@ export default function HomePage() {
   return (
     <>
       {/* ================================================================ */}
-      {/* Hero Section — Broadcast ripple motif */}
+      {/* Hero Section — left-aligned copy, right-aligned live report preview */}
       {/* ================================================================ */}
-      <section className="relative overflow-hidden">
-        {/* Ripple background motif */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
-          {/* Scales with the viewport so the motif still reads on a phone —
-              at a fixed 800px it was almost entirely cropped. */}
-          <div className="relative aspect-square w-[140vw] max-w-[800px]">
-            {[...Array(6)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute inset-0 rounded-full border-2 border-ink"
-                style={{ transform: `scale(${0.15 + i * 0.17})` }}
-              />
-            ))}
-          </div>
-        </div>
+      <section className="relative overflow-hidden bg-surface">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-28">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
+            {/* Left — copy */}
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green/10 border border-green/20 text-green text-xs font-medium mb-6 lg:mb-8">
+                <Zap className="w-3.5 h-3.5" />
+                Trusted by 500+ businesses
+              </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-3xl mx-auto text-center">
-            {/* Signal badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold-dark text-xs font-medium mb-8">
-              <Zap className="w-3.5 h-3.5" />
-              Trusted by 500+ businesses
+              <h1
+                className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-ink tracking-tight leading-[1.08] mb-5 lg:mb-6 text-balance"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Amplify your story.{' '}
+                <span className="text-green">Reach every outlet.</span>
+              </h1>
+
+              <p className="text-lg text-foreground-muted leading-relaxed mb-7 lg:mb-10 max-w-lg">
+                Professional press release distribution to verified media outlets across Nigeria, Africa, and the world. Submit your release, we handle the rest.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-start gap-4">
+                <Link
+                  href="/packages"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all hover:shadow-lg"
+                >
+                  Browse Packages
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/how-it-works"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-surface-raised text-foreground text-sm font-semibold rounded-lg border border-border hover:border-foreground-muted transition-all"
+                >
+                  How It Works
+                </Link>
+              </div>
             </div>
 
-            <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ink tracking-tight leading-[1.1] mb-6"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Amplify your story.{' '}
-              <span className="text-gold">Reach every outlet.</span>
-            </h1>
+            {/* Right — live report preview card */}
+            <div className="relative">
+              <div className="absolute -inset-6 bg-green/10 blur-3xl rounded-full" aria-hidden="true" />
+              <div className="relative rounded-2xl border border-border bg-surface-raised shadow-xl overflow-hidden">
+                <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border bg-surface-muted/60">
+                  <span className="w-2.5 h-2.5 rounded-full bg-coral/60" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-accent/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-green/60" />
+                  <span className="ml-3 text-xs font-mono text-foreground-muted truncate">
+                    prplatform.com/dashboard/orders/PRP-2026-0431
+                  </span>
+                </div>
+                <div className="p-6 pb-10">
+                  <p className="text-xs uppercase tracking-wide text-foreground-muted mb-1">
+                    Publication report
+                  </p>
+                  <p
+                    className="text-2xl font-bold text-ink mb-4"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    12 / 12 outlets live
+                  </p>
+                  <div className="space-y-2.5">
+                    {['Forbes', 'Reuters'].map((name) => (
+                      <div
+                        key={name}
+                        className="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-muted/60"
+                      >
+                        <span className="text-sm text-foreground">{name}</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-green">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Published
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            <p className="text-lg sm:text-xl text-foreground-muted leading-relaxed mb-10 max-w-2xl mx-auto">
-              Professional press release distribution to verified media outlets across Nigeria, Africa, and the world. Submit your release, we handle the rest.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/packages"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper text-sm font-semibold rounded-lg hover:bg-ink/90 transition-all hover:shadow-lg w-full sm:w-auto justify-center"
-              >
-                Browse Packages
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/how-it-works"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-surface-raised text-foreground text-sm font-semibold rounded-lg border border-border hover:border-foreground-muted transition-all w-full sm:w-auto justify-center"
-              >
-                How It Works
-              </Link>
+              <div className="absolute -bottom-5 -left-5 hidden sm:flex items-center gap-3 px-4 py-3 rounded-xl border border-border bg-surface-raised shadow-lg">
+                <div className="w-8 h-8 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
+                  <TrendingUp className="w-4 h-4 text-green" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-ink leading-none">2,000+</p>
+                  <p className="text-[11px] text-foreground-muted mt-0.5">Releases published</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <OutletMarquee />
 
       {/* ================================================================ */}
       {/* How It Works — 4 steps */}
@@ -91,8 +166,8 @@ export default function HomePage() {
               { step: '03', title: 'We Distribute', description: 'Our team submits to verified media outlets in your package.', icon: Radio },
               { step: '04', title: 'Get Your Report', description: 'Download a publication report with live links to every article.', icon: BarChart3 },
             ].map((item) => (
-              <div key={item.step} className="flex flex-col items-start p-6 rounded-xl border border-border bg-surface hover:border-gold/30 hover:shadow-md transition-all duration-300">
-                <span className="text-xs font-mono font-semibold text-gold mb-4">{item.step}</span>
+              <div key={item.step} className="flex flex-col items-start p-6 rounded-xl border border-border bg-surface hover:border-green/30 hover:shadow-md transition-all duration-300">
+                <span className="text-xs font-mono font-semibold text-green mb-4">{item.step}</span>
                 <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-ink/5 mb-4">
                   <item.icon className="w-5 h-5 text-ink" />
                 </div>
@@ -105,21 +180,80 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================ */}
-      {/* Stats bar */}
+      {/* Why getting featured matters */}
+      {/* ================================================================ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+          <OutletOrbit />
+
+          <div>
+            <h2
+              className="text-3xl lg:text-4xl font-bold text-ink tracking-tight mb-4 text-balance"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Why getting featured matters
+            </h2>
+            <p className="text-foreground-muted leading-relaxed mb-8 max-w-lg">
+              It&rsquo;s not just a mention. Here&rsquo;s what a real placement on a real outlet actually does for your brand.
+            </p>
+
+            <AccordionGroup>
+              {FEATURE_REASONS.map((reason, index) => (
+                <AccordionItem
+                  key={reason.title}
+                  defaultOpen={index === 0}
+                  title={
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-green">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {reason.title}
+                    </span>
+                  }
+                >
+                  {reason.description}
+                </AccordionItem>
+              ))}
+            </AccordionGroup>
+
+            <Link
+              href="/packages"
+              className="inline-flex items-center gap-2 mt-8 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all hover:shadow-lg"
+            >
+              Browse Packages
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* Quick stats */}
       {/* ================================================================ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { value: '500+', label: 'Businesses Served' },
-            { value: '2,000+', label: 'Releases Published' },
-            { value: '150+', label: 'Media Outlets' },
-            { value: '98%', label: 'Client Satisfaction' },
+            { value: '500+', label: 'Businesses served', icon: Users },
+            { value: '2,000+', label: 'Releases published', icon: FileText },
+            { value: '150+', label: 'Media outlets', icon: Globe },
+            { value: '98%', label: 'Client satisfaction', icon: Star },
           ].map((stat) => (
-            <div key={stat.label}>
-              <p className="text-3xl lg:text-4xl font-bold text-ink tabular-nums mb-1" style={{ fontFamily: 'var(--font-display)' }}>
-                {stat.value}
-              </p>
-              <p className="text-sm text-foreground-muted">{stat.label}</p>
+            <div
+              key={stat.label}
+              className="flex flex-col gap-4 p-6 rounded-xl border border-border bg-surface-raised shadow-xs hover:shadow-sm transition-shadow"
+            >
+              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green/10">
+                <stat.icon className="w-5 h-5 text-green" />
+              </div>
+              <div>
+                <p
+                  className="text-3xl font-bold text-ink tabular-nums leading-none"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  {stat.value}
+                </p>
+                <p className="text-sm text-foreground-muted mt-2">{stat.label}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -176,7 +310,7 @@ export default function HomePage() {
             <div key={testimonial.name} className="flex flex-col p-6 rounded-xl border border-border bg-surface-raised">
               <div className="flex items-center gap-0.5 mb-4">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                  <Star key={i} className="w-4 h-4 fill-green text-green" />
                 ))}
               </div>
               <blockquote className="text-sm text-foreground leading-relaxed mb-4 flex-1">
@@ -219,7 +353,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/packages"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-ink text-sm font-semibold rounded-lg hover:bg-gold-light transition-all hover:shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-paper text-ink text-sm font-semibold rounded-lg hover:bg-paper/90 transition-all hover:shadow-lg"
               >
                 Browse Packages
                 <ChevronRight className="w-4 h-4" />

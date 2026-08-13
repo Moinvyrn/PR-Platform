@@ -99,7 +99,7 @@ export function PackageRowActions({ id, name, isActive, isFeatured, isArchived }
           title={isFeatured ? `Remove popular badge from ${name}` : `Mark ${name} popular`}
         >
           {isFeatured ? (
-            <Star className="w-4 h-4 text-gold fill-gold" aria-hidden="true" />
+            <Star className="w-4 h-4 text-green fill-green" aria-hidden="true" />
           ) : (
             <StarOff className="w-4 h-4" aria-hidden="true" />
           )}

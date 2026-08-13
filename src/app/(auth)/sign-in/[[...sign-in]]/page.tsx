@@ -10,8 +10,8 @@ export default function SignInPage() {
             card: 'shadow-md border border-border rounded-xl',
             headerTitle: 'text-ink font-semibold',
             headerSubtitle: 'text-foreground-muted',
-            formButtonPrimary: 'bg-ink hover:bg-ink/90 text-paper',
-            footerActionLink: 'text-gold hover:text-gold-dark',
+            formButtonPrimary: 'bg-accent hover:bg-accent/90 text-ink',
+            footerActionLink: 'text-green hover:text-green',
           },
         }}
       />

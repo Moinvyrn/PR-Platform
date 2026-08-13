@@ -63,10 +63,10 @@ export default function OffersPage() {
               validUntil: 'Ongoing',
             },
           ].map((offer) => (
-            <div key={offer.title} className="flex flex-col p-6 rounded-xl border border-gold/20 bg-surface-raised hover:shadow-md transition-all duration-300">
+            <div key={offer.title} className="flex flex-col p-6 rounded-xl border border-green/20 bg-surface-raised hover:shadow-md transition-all duration-300">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <h2 className="text-lg font-semibold text-ink">{offer.title}</h2>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-gold/10 text-gold-dark text-sm font-bold whitespace-nowrap">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-green/10 text-green text-sm font-bold whitespace-nowrap">
                   {offer.discount}
                 </span>
               </div>

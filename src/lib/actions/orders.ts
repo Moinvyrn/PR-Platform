@@ -19,6 +19,7 @@ import {
   getPackageOutletIds,
 } from '@/lib/dal/orders'
 import { applyDiscount, incrementDiscountUse } from '@/lib/dal/discounts'
+import { getPlatformSettings } from '@/lib/dal/settings'
 import { notifyOrderStatus } from '@/lib/email/notifications'
 import {
   type ActionState,
@@ -94,7 +95,7 @@ const checkoutSchema = z.object({
     .trim()
     .transform((v) => (v.length === 0 ? null : v))
     .nullable(),
-  paymentMethod: z.enum(['paystack', 'bank_transfer'], {
+  paymentMethod: z.enum(['paystack', 'flutterwave', 'bank_transfer'], {
     message: 'Choose a payment method.',
   }),
 })
@@ -142,6 +143,19 @@ export async function createOrder(
     )
   }
   const data = parsed.data
+
+  // Never trust the client-submitted method — re-check it's actually enabled.
+  const settings = await getPlatformSettings()
+  const providerEnabled =
+    (data.paymentMethod === 'paystack' && settings.paystackEnabled) ||
+    (data.paymentMethod === 'flutterwave' && settings.flutterwaveEnabled) ||
+    (data.paymentMethod === 'bank_transfer' && settings.bankTransferEnabled)
+  if (!providerEnabled) {
+    return fieldErrorState<CheckoutField>(
+      { paymentMethod: ['That payment method is not currently available.'] },
+      'Choose a different payment method.'
+    )
+  }
 
   // Re-resolve the package server-side; an inactive or archived one is rejected.
   const pkg = await getPackageBySlug(data.packageSlug)
@@ -191,7 +205,7 @@ export async function createOrder(
 
   const orderId = randomUUID()
   const paymentId = randomUUID()
-  const provider = data.paymentMethod === 'paystack' ? 'paystack' : 'bank_transfer'
+  const provider = data.paymentMethod
 
   const statements = [
     db.insert(orders).values({

@@ -1,5 +1,33 @@
 import type { Metadata } from 'next'
 import { Shield, Users, Globe, Target, Award, Handshake } from 'lucide-react'
+import { AccordionGroup, AccordionItem } from '@/components/ui/accordion'
+
+const REASONS = [
+  {
+    title: 'Verified outlets, not a spray-and-pray list',
+    description: 'Every outlet in a package is a real, named publication — not a bulk list of unknown sites. You see exactly where your release is going before you pay.',
+  },
+  {
+    title: 'Editorial review before anything goes out',
+    description: 'Our editorial team checks every release for quality and outlet fit before submission, so what gets published reflects well on your brand.',
+  },
+  {
+    title: 'Live status tracking, not radio silence',
+    description: 'Your dashboard shows exactly which outlets have accepted, published, or are still pending — updated in real time, not "check back later."',
+  },
+  {
+    title: 'A publication report you can actually use',
+    description: 'Once distribution completes, you get a downloadable report with live links to every published article — ready to share, cite, or forward to investors.',
+  },
+  {
+    title: 'Outlet replacement at no extra cost',
+    description: "If an outlet declines your release, we substitute an equivalent one and keep you posted — your package's value stays intact.",
+  },
+  {
+    title: 'No hidden fees',
+    description: 'The price shown at checkout is the price you pay. Writing and editing add-ons are listed clearly, never bundled in as a surprise.',
+  },
+]
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -47,8 +75,8 @@ export default function AboutPage() {
                   { icon: Handshake, title: 'Client First', description: 'Your deadlines are our deadlines. We review, revise, and distribute on your timeline.' },
                 ].map((value) => (
                   <div key={value.title} className="flex gap-4">
-                    <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gold/10 shrink-0 mt-0.5">
-                      <value.icon className="w-4.5 h-4.5 text-gold-dark" />
+                    <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-green/10 shrink-0 mt-0.5">
+                      <value.icon className="w-4.5 h-4.5 text-green" />
                     </div>
                     <div>
                       <h3 className="text-sm font-semibold text-ink mb-1">{value.title}</h3>
@@ -87,6 +115,39 @@ export default function AboutPage() {
               <p className="text-sm text-foreground-muted leading-relaxed">{service.description}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Why brands choose us */}
+      <section className="bg-surface-raised border-t border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-ink tracking-tight mb-4" style={{ fontFamily: 'var(--font-display)' }}>
+              Why brands choose us
+            </h2>
+            <p className="text-foreground-muted max-w-lg mx-auto">
+              Six reasons distribution through PR Platform holds up to scrutiny.
+            </p>
+          </div>
+
+          <AccordionGroup>
+            {REASONS.map((reason, index) => (
+              <AccordionItem
+                key={reason.title}
+                defaultOpen={index === 0}
+                title={
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-green">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {reason.title}
+                  </span>
+                }
+              >
+                {reason.description}
+              </AccordionItem>
+            ))}
+          </AccordionGroup>
         </div>
       </section>
     </>

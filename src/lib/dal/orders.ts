@@ -10,9 +10,11 @@ import {
   packageMediaPlatforms,
   packages,
   payments,
+  publicationReports,
   users,
 } from '@/lib/db/schema'
 import type { SessionActor } from '@/lib/auth/dal'
+import { getUsdToNgnRate, ngnCentsToUsdCents } from '@/lib/currency/exchange-rate'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -30,6 +32,7 @@ export type PackageSnapshot = {
   description: string | null
   priceCents: number
   discountedPriceCents: number | null
+  priceCentsUsd: number | null
   currency: string
   deliveryDaysMin: number | null
   deliveryDaysMax: number | null
@@ -132,6 +135,12 @@ export async function buildPackageSnapshot(
     .where(eq(packageMediaPlatforms.packageId, packageId))
     .orderBy(mediaPlatforms.name)
 
+  // Freeze the USD equivalent at today's rate, same rationale as freezing
+  // priceCents — a later rate change must never rewrite purchase history.
+  const usdRate = pkg.pkg.currency === 'NGN' ? await getUsdToNgnRate() : null
+  const effectiveCents = pkg.pkg.discountedPriceCents ?? pkg.pkg.priceCents
+  const priceCentsUsd = usdRate ? ngnCentsToUsdCents(effectiveCents, usdRate) : null
+
   return {
     id: pkg.pkg.id,
     name: pkg.pkg.name,
@@ -139,6 +148,7 @@ export async function buildPackageSnapshot(
     description: pkg.pkg.description,
     priceCents: pkg.pkg.priceCents,
     discountedPriceCents: pkg.pkg.discountedPriceCents,
+    priceCentsUsd,
     currency: pkg.pkg.currency,
     deliveryDaysMin: pkg.pkg.deliveryDaysMin,
     deliveryDaysMax: pkg.pkg.deliveryDaysMax,
@@ -178,6 +188,21 @@ export async function getOrderForActor(
     .limit(1)
 
   return (row as OrderSummary | undefined) ?? null
+}
+
+/**
+ * Unscoped lookup by id — for internal/system use only (e.g. report
+ * generation triggered from a status change), never exposed to a request
+ * handler that hasn't already checked the caller's access.
+ */
+export async function getOrderById(orderId: string) {
+  const [row] = await db
+    .select()
+    .from(orders)
+    .where(eq(orders.id, orderId))
+    .limit(1)
+
+  return row ?? null
 }
 
 /** Look up an order by its public order number — used by confirmation pages. */
@@ -247,6 +272,17 @@ export async function getOrderPayments(orderId: string) {
     .from(payments)
     .where(eq(payments.orderId, orderId))
     .orderBy(desc(payments.createdAt))
+}
+
+/** The generated publication report for an order, if one exists yet. */
+export async function getPublicationReport(orderId: string) {
+  const [row] = await db
+    .select()
+    .from(publicationReports)
+    .where(eq(publicationReports.orderId, orderId))
+    .limit(1)
+
+  return row ?? null
 }
 
 /** Find a payment by its provider reference — used by the Paystack webhook. */

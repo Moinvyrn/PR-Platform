@@ -99,7 +99,7 @@ export default function TestimonialsPage() {
               {/* Rating */}
               <div className="flex items-center gap-0.5 mb-4">
                 {[...Array(t.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                  <Star key={i} className="w-4 h-4 fill-green text-green" />
                 ))}
               </div>
 
@@ -134,7 +134,7 @@ export default function TestimonialsPage() {
           </p>
           <Link
             href="/packages"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper text-sm font-semibold rounded-lg hover:bg-ink/90 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all"
           >
             Browse Packages
             <ArrowRight className="w-4 h-4" />

@@ -8,6 +8,7 @@ import { orderFiles, orderStatusHistory, orders } from '@/lib/db/schema'
 import { requireActor } from '@/lib/auth/dal'
 import { getOrderDetailForActor } from '@/lib/dal/customer-orders'
 import { notifyOrderStatus } from '@/lib/email/notifications'
+import { isBlobConfigured, uploadFile } from '@/lib/storage/blob'
 import {
   type ActionState,
   fieldErrorState,
@@ -122,6 +123,31 @@ export async function submitMaterials(
     )
   }
 
+  // Browsers still send an empty File (name: "", size: 0) for an untouched
+  // <input type="file">, so filter those out before treating this as "files
+  // were attached."
+  const files = formData.getAll('files').filter(
+    (f): f is File => f instanceof File && f.size > 0
+  )
+
+  if (files.length > 0 && !isBlobConfigured()) {
+    return formErrorState<SubmissionField>(
+      'File uploads are not turned on yet. Remove your attachments and describe them in the box below instead, or contact us.'
+    )
+  }
+
+  const uploaded: { fileName: string; fileUrl: string; mimeType: string | null; sizeBytes: number }[] = []
+  for (const file of files) {
+    const result = await uploadFile(file, `orders/${data.orderId}`)
+    if (!result.ok) return formErrorState<SubmissionField>(result.error)
+    uploaded.push({
+      fileName: file.name,
+      fileUrl: result.url,
+      mimeType: result.contentType,
+      sizeBytes: result.sizeBytes,
+    })
+  }
+
   const now = new Date()
 
   const statements = [
@@ -165,6 +191,24 @@ export async function submitMaterials(
             fileName: 'Document link',
             googleDocUrl: data.googleDocUrl,
           }),
+        ]
+      : []),
+
+    ...(uploaded.length > 0
+      ? [
+          db.insert(orderFiles).values(
+            uploaded.map((f) => ({
+              orderId: data.orderId,
+              uploadedBy: actor.id,
+              fileType: (f.mimeType?.startsWith('image/') ? 'image' : 'supporting') as
+                | 'image'
+                | 'supporting',
+              fileUrl: f.fileUrl,
+              fileName: f.fileName,
+              mimeType: f.mimeType,
+              sizeBytes: f.sizeBytes,
+            }))
+          ),
         ]
       : []),
   ] as const

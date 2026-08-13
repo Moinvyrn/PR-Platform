@@ -87,7 +87,7 @@ for /f "tokens=5" %%p in ('netstat -aon ^| findstr /r /c:"LISTENING" ^| findstr 
 REM --- Launch --------------------------------------------------------------
 
 echo   [1/2] Starting Next.js dev server...
-start "PR Platform - dev server" cmd /k "cd /d "%~dp0" && npm run dev"
+start "PR Platform - dev server" cmd /k "cd /d %~dp0 && npm run dev"
 
 echo         waiting for it to come up...
 set READY=0
