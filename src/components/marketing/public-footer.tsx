@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Radio } from 'lucide-react'
+import Image from 'next/image'
 
 // ---------------------------------------------------------------------------
 // Public Footer — consistent across all public pages
@@ -32,14 +32,18 @@ export function PublicFooter() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-7 h-7 rounded-md bg-ink text-paper">
-                <Radio className="w-3.5 h-3.5" />
-              </div>
-              <span className="font-semibold text-ink text-sm">PR Platform</span>
+            {/* Full lockup here — at this size the tagline is actually readable. */}
+            <Link href="/" className="inline-block mb-4">
+              <Image
+                src="/brand/wordmark.png"
+                alt="PressCoPR — Get Seen. Get Published. Get Trusted."
+                width={1294}
+                height={311}
+                className="w-auto h-12"
+              />
             </Link>
             <p className="text-sm text-foreground-muted leading-relaxed max-w-xs">
-              Professional press release distribution to verified media outlets across Nigeria, Africa, and the world.
+              A modern public relations and media distribution platform helping brands, businesses, public figures and organisations get their stories published across credible local and international media.
             </p>
           </div>
 
@@ -66,7 +70,7 @@ export function PublicFooter() {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-foreground-muted">
-            © {new Date().getFullYear()} PR Platform. All rights reserved.
+            © {new Date().getFullYear()} PressCoPR. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="text-xs text-foreground-muted hover:text-foreground transition-colors">

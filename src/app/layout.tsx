@@ -30,11 +30,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'PR Platform — Amplify Your Brand',
-    template: '%s | PR Platform',
+    default: 'PressCoPR — Get Seen. Get Published. Get Trusted.',
+    template: '%s | PressCoPR',
   },
   description:
-    'Professional press release distribution and media publication platform. Reach verified media outlets, track your coverage, and download publication reports.',
+    'PressCoPR is a modern public relations and media distribution platform helping brands, businesses, public figures and organisations get their stories published across credible local and international media.',
   keywords: [
     'press release distribution',
     'PR platform',
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_NG',
-    siteName: 'PR Platform',
+    siteName: 'PressCoPR',
   },
 }
 

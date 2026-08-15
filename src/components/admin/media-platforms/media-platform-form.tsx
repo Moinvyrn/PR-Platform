@@ -162,6 +162,28 @@ export function MediaPlatformForm({ mode, platform }: Props) {
         </div>
       </fieldset>
 
+      <fieldset className="p-6 rounded-xl border border-border bg-surface-raised shadow-xs">
+        <legend className="px-2 text-sm font-semibold text-ink">Verified Media Network</legend>
+
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            name="isVerified"
+            defaultChecked={platform?.isVerified ?? false}
+            className="mt-0.5 w-4 h-4 rounded border-border accent-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          />
+          <span>
+            <span className="block text-sm font-medium text-foreground">
+              Part of the PressCo Verified Media Network
+            </span>
+            <span className="block text-sm text-foreground-muted">
+              Shows a verified badge beside this outlet on public package pages. Only tick this
+              where there is a confirmed relationship or publication access.
+            </span>
+          </span>
+        </label>
+      </fieldset>
+
       <div className="flex items-center justify-end gap-3">
         <button
           type="submit"

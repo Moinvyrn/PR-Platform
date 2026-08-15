@@ -207,7 +207,7 @@ export default async function CustomerOrdersPage({
                       aria-label="Outlets published"
                     >
                       <div
-                        className="h-full bg-green transition-all"
+                        className="h-full bg-green-bright transition-all"
                         style={{
                           width: `${(order.publishedCount / order.outletCount) * 100}%`,
                         }}

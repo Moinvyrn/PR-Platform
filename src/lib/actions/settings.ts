@@ -19,6 +19,20 @@ export type SettingsField =
   | 'flutterwaveEnabled'
   | 'bankTransferEnabled'
   | 'whatsappNumber'
+  | 'bankName'
+  | 'bankAccountName'
+  | 'bankAccountNumber'
+  | 'paystackPublicKey'
+  | 'paystackSecretKey'
+  | 'flutterwavePublicKey'
+  | 'flutterwaveSecretKey'
+  | 'flutterwaveWebhookSecret'
+
+const optionalText = z
+  .string()
+  .trim()
+  .transform((v) => (v.length === 0 ? null : v))
+  .nullable()
 
 const settingsSchema = z
   .object({
@@ -28,21 +42,56 @@ const settingsSchema = z
     whatsappNumber: z
       .string()
       .trim()
-      .regex(/^\+?[0-9]{7,15}$/, 'Enter digits only, optionally starting with +.')
       .transform((v) => (v.length === 0 ? null : v))
-      .nullable(),
+      .nullable()
+      .refine(
+        (v) => v === null || /^\+?[0-9]{7,15}$/.test(v),
+        'Enter digits only, optionally starting with +.'
+      ),
+    bankName: optionalText,
+    bankAccountName: optionalText,
+    bankAccountNumber: optionalText.refine(
+      (v) => v === null || /^[0-9]{6,20}$/.test(v),
+      'Account number should be digits only.'
+    ),
+    paystackPublicKey: optionalText,
+    flutterwavePublicKey: optionalText,
+    // Secrets: blank means "leave whatever is already saved alone", so an
+    // admin editing an unrelated field can never accidentally wipe a key.
+    paystackSecretKey: optionalText,
+    flutterwaveSecretKey: optionalText,
+    flutterwaveWebhookSecret: optionalText,
   })
   .refine(
     (data) => data.paystackEnabled || data.flutterwaveEnabled || data.bankTransferEnabled,
     { message: 'At least one payment method must stay enabled.', path: ['bankTransferEnabled'] }
   )
+  .refine(
+    (data) =>
+      !data.bankTransferEnabled ||
+      (data.bankName && data.bankAccountName && data.bankAccountNumber),
+    {
+      message:
+        'Bank transfer is enabled, so customers need somewhere to pay — fill in all three bank fields.',
+      path: ['bankName'],
+    }
+  )
 
 function readSettingsForm(formData: FormData) {
+  const str = (k: string) => String(formData.get(k) ?? '')
   return {
     paystackEnabled: formData.get('paystackEnabled') === 'on',
     flutterwaveEnabled: formData.get('flutterwaveEnabled') === 'on',
     bankTransferEnabled: formData.get('bankTransferEnabled') === 'on',
-    whatsappNumber: String(formData.get('whatsappNumber') ?? ''),
+    whatsappNumber: str('whatsappNumber'),
+    bankName: str('bankName'),
+    bankAccountName: str('bankAccountName'),
+    bankAccountNumber: str('bankAccountNumber'),
+    paystackPublicKey: str('paystackPublicKey'),
+    flutterwavePublicKey: str('flutterwavePublicKey'),
+    paystackSecretKey: str('paystackSecretKey'),
+    flutterwaveSecretKey: str('flutterwaveSecretKey'),
+    flutterwaveWebhookSecret: str('flutterwaveWebhookSecret'),
   }
 }
 
@@ -79,6 +128,29 @@ export async function updatePlatformSettings(
   track('flutterwaveEnabled', existing.flutterwaveEnabled, data.flutterwaveEnabled)
   track('bankTransferEnabled', existing.bankTransferEnabled, data.bankTransferEnabled)
   track('whatsappNumber', existing.whatsappNumber, data.whatsappNumber)
+  track('bankName', existing.bankName, data.bankName)
+  track('bankAccountName', existing.bankAccountName, data.bankAccountName)
+  track('bankAccountNumber', existing.bankAccountNumber, data.bankAccountNumber)
+  track('paystackPublicKey', existing.paystackPublicKey, data.paystackPublicKey)
+  track('flutterwavePublicKey', existing.flutterwavePublicKey, data.flutterwavePublicKey)
+  // Secret *values* never enter the audit log — only whether one was replaced.
+  if (data.paystackSecretKey) changes.paystackSecretKey = { from: '(hidden)', to: '(replaced)' }
+  if (data.flutterwaveSecretKey)
+    changes.flutterwaveSecretKey = { from: '(hidden)', to: '(replaced)' }
+  if (data.flutterwaveWebhookSecret)
+    changes.flutterwaveWebhookSecret = { from: '(hidden)', to: '(replaced)' }
+
+  // A blank secret field means "keep the stored value", so only overwrite the
+  // column when the admin actually typed something new.
+  const secretUpdate = {
+    ...(data.paystackSecretKey ? { paystackSecretKey: sql`excluded.paystack_secret_key` } : {}),
+    ...(data.flutterwaveSecretKey
+      ? { flutterwaveSecretKey: sql`excluded.flutterwave_secret_key` }
+      : {}),
+    ...(data.flutterwaveWebhookSecret
+      ? { flutterwaveWebhookSecret: sql`excluded.flutterwave_webhook_secret` }
+      : {}),
+  }
 
   try {
     await db.batch([
@@ -90,6 +162,14 @@ export async function updatePlatformSettings(
           flutterwaveEnabled: data.flutterwaveEnabled,
           bankTransferEnabled: data.bankTransferEnabled,
           whatsappNumber: data.whatsappNumber,
+          bankName: data.bankName,
+          bankAccountName: data.bankAccountName,
+          bankAccountNumber: data.bankAccountNumber,
+          paystackPublicKey: data.paystackPublicKey,
+          flutterwavePublicKey: data.flutterwavePublicKey,
+          paystackSecretKey: data.paystackSecretKey,
+          flutterwaveSecretKey: data.flutterwaveSecretKey,
+          flutterwaveWebhookSecret: data.flutterwaveWebhookSecret,
           updatedBy: actor.id,
         })
         .onConflictDoUpdate({
@@ -99,6 +179,12 @@ export async function updatePlatformSettings(
             flutterwaveEnabled: sql`excluded.flutterwave_enabled`,
             bankTransferEnabled: sql`excluded.bank_transfer_enabled`,
             whatsappNumber: sql`excluded.whatsapp_number`,
+            bankName: sql`excluded.bank_name`,
+            bankAccountName: sql`excluded.bank_account_name`,
+            bankAccountNumber: sql`excluded.bank_account_number`,
+            paystackPublicKey: sql`excluded.paystack_public_key`,
+            flutterwavePublicKey: sql`excluded.flutterwave_public_key`,
+            ...secretUpdate,
             updatedBy: sql`excluded.updated_by`,
             updatedAt: sql`now()`,
           },

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { Building2, CheckCircle2, Copy, Landmark } from 'lucide-react'
 import { getOrderByNumber, getOrderPayments } from '@/lib/dal/orders'
+import { getPlatformSettings } from '@/lib/dal/settings'
 import { isPaystackConfigured } from '@/lib/payments/paystack'
 import { isFlutterwaveConfigured } from '@/lib/payments/flutterwave'
 import { PayPanel } from '@/components/checkout/pay-panel'
@@ -49,6 +50,7 @@ export default async function PayPage({
   }
 
   const isBankTransfer = payment.provider === 'bank_transfer'
+  const settings = await getPlatformSettings()
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
@@ -108,6 +110,11 @@ export default async function PayPage({
           orderNumber={order.orderNumber}
           amountCents={payment.amountCents}
           currency={payment.currency}
+          account={{
+            bank: settings.bankName,
+            accountName: settings.bankAccountName,
+            accountNumber: settings.bankAccountNumber,
+          }}
         />
       ) : (
         <PayPanel
@@ -117,8 +124,8 @@ export default async function PayPage({
           provider={payment.provider === 'flutterwave' ? 'flutterwave' : 'paystack'}
           configured={
             payment.provider === 'flutterwave'
-              ? isFlutterwaveConfigured()
-              : isPaystackConfigured()
+              ? await isFlutterwaveConfigured()
+              : await isPaystackConfigured()
           }
         />
       )}
@@ -138,16 +145,33 @@ function BankTransferInstructions({
   orderNumber,
   amountCents,
   currency,
+  account,
 }: {
   orderNumber: string
   amountCents: number
   currency: string
+  account: { bank: string | null; accountName: string | null; accountNumber: string | null }
 }) {
-  // Placeholder details — replace with the client's real account before launch.
-  const account = {
-    bank: 'To be confirmed',
-    accountName: 'PR Platform Ltd',
-    accountNumber: '0000000000',
+  // Bank details come from Admin → Settings. If they haven't been filled in
+  // yet, say so plainly rather than showing a fake account number a customer
+  // might actually try to pay into.
+  if (!account.bank || !account.accountName || !account.accountNumber) {
+    return (
+      <div className="p-6 rounded-xl border border-coral/30 bg-coral-light">
+        <h2 className="text-base font-semibold text-ink mb-2">
+          Bank transfer isn&rsquo;t available right now
+        </h2>
+        <p className="text-sm text-ink leading-relaxed">
+          Our account details haven&rsquo;t been published yet. Please choose another
+          payment method, or{' '}
+          <Link href="/contact" className="text-green hover:underline">
+            contact our team
+          </Link>{' '}
+          quoting order <strong className="font-medium">{orderNumber}</strong> and
+          we&rsquo;ll send them to you directly.
+        </p>
+      </div>
+    )
   }
 
   return (

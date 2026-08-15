@@ -9,7 +9,7 @@ type Props = {
   brandName?: string
 }
 
-export function WhatsAppWidget({ href, brandName = 'PR Platform Support' }: Props) {
+export function WhatsAppWidget({ href, brandName = 'PressCoPR Support' }: Props) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 

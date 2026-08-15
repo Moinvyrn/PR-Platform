@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { X, Radio } from 'lucide-react'
+import { X } from 'lucide-react'
 import { NAV_ICONS, type NavItem } from './nav-policy'
 
 // ---------------------------------------------------------------------------
@@ -23,7 +24,7 @@ export function MobileNav({
   navigation,
   open,
   onOpenChange,
-  brandName = 'PR Platform',
+  brandName = 'PressCoPR',
 }: MobileNavProps) {
   const pathname = usePathname()
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -146,9 +147,13 @@ export function MobileNav({
             onClick={() => onOpenChange(false)}
             className="flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-ink text-paper">
-              <Radio className="w-4 h-4" aria-hidden="true" />
-            </div>
+            <Image
+              src="/brand/icon-192.png"
+              alt=""
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-lg shrink-0"
+            />
             <span className="font-semibold text-ink text-sm tracking-tight">
               {brandName}
             </span>

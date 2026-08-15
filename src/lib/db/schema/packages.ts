@@ -60,6 +60,10 @@ export const mediaPlatforms = pgTable('media_platforms', {
   region: text('region'),
   category: text('category'),
   isActive: boolean('is_active').notNull().default(true),
+  /** Part of the "PressCo Verified Media Network" — outlets the business has a
+   *  confirmed relationship or publication access with. Defaults to false so
+   *  nothing claims verification until staff explicitly marks it. */
+  isVerified: boolean('is_verified').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

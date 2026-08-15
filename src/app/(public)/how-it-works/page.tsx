@@ -5,7 +5,7 @@ import { ScrollReveal } from '@/components/marketing/scroll-reveal'
 
 export const metadata: Metadata = {
   title: 'How It Works',
-  description: 'Learn how PR Platform works — from choosing a package to receiving your publication report. A streamlined, transparent process.',
+  description: 'Learn how PressCoPR works — from choosing a package to receiving your publication report. A streamlined, transparent process.',
 }
 
 export default function HowItWorksPage() {

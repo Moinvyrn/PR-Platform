@@ -2,9 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@clerk/nextjs'
-import { Radio, ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // ---------------------------------------------------------------------------
@@ -31,12 +32,17 @@ export function PublicNavbar() {
         <div className="flex items-center justify-between h-16">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-ink text-paper">
-              <Radio className="w-4 h-4" />
-            </div>
-            <span className="font-semibold text-ink tracking-tight">
-              PR Platform
-            </span>
+            {/* Square mark, not the full lockup — the lockup's tagline is
+                illegible at navbar height. The full version sits in the footer. */}
+            <Image
+              src="/brand/icon-192.png"
+              alt=""
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-lg"
+              priority
+            />
+            <span className="font-semibold text-ink tracking-tight">PressCoPR</span>
           </Link>
 
           {/* Desktop navigation — needs lg: (not md:), 6 links + auth actions

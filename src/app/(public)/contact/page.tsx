@@ -142,8 +142,8 @@ export default function ContactPage() {
                 icon: Mail,
                 title: 'Email',
                 description: 'For general inquiries and support',
-                value: 'hello@prplatform.com',
-                href: 'mailto:hello@prplatform.com',
+                value: 'hello@presscopr.com',
+                href: 'mailto:hello@presscopr.com',
               },
               {
                 icon: Phone,

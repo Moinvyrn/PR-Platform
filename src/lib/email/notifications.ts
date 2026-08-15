@@ -398,6 +398,108 @@ export async function notifyOrderStatus(
   }
 }
 
+/**
+ * Tell the customer a staff member replied on their order thread.
+ *
+ * Only fires staff -> customer. A customer posting a message does not email
+ * themselves, and internal staff notes never leave the building — the caller
+ * is responsible for not calling this for those cases.
+ *
+ * Same contract as `notifyOrderStatus`: resolves rather than throws.
+ */
+export async function notifyOrderReply(orderId: string, body: string): Promise<void> {
+  try {
+    const ctx = await loadContext(orderId)
+    if (!ctx?.recipient) return
+
+    const baseUrl = await resolvePublicUrl()
+    const first = ctx.recipient.name.split(' ')[0] ?? 'there'
+
+    // A reply can be long, and the full text lives on the order page anyway.
+    const excerpt = body.length > 300 ? `${body.slice(0, 300).trimEnd()}…` : body
+
+    const message = renderEmail({
+      preheader: `New reply on order ${ctx.orderNumber}`,
+      heading: 'You have a new message',
+      blocks: [
+        { kind: 'paragraph', text: `Hi ${first}, our team replied on your order.` },
+        { kind: 'quote', text: excerpt },
+        orderFacts(ctx),
+      ],
+      cta: { label: 'View and reply', url: orderUrl(baseUrl, ctx.id) },
+    })
+
+    await sendEmail({
+      to: ctx.recipient.email,
+      subject: `New message on order ${ctx.orderNumber}`,
+      html: message.html,
+      text: message.text,
+    })
+  } catch (error) {
+    console.error('[email] notifyOrderReply failed', orderId, error)
+  }
+}
+
+/**
+ * Alert staff that someone submitted the public contact form.
+ *
+ * Without this the message only exists in Admin -> Support, so an enquiry
+ * could sit unread indefinitely. Goes to every super_admin, with the sender's
+ * address as reply-to so staff can respond directly from their inbox.
+ */
+export async function notifyNewSupportTicket(input: {
+  name: string
+  email: string
+  subject: string
+  message: string
+}): Promise<void> {
+  try {
+    const admins = await db
+      .select({ email: users.email })
+      .from(users)
+      .where(eq(users.role, 'super_admin'))
+
+    if (admins.length === 0) {
+      console.warn('[email] no super_admin to notify about contact form submission')
+      return
+    }
+
+    const baseUrl = await resolvePublicUrl()
+
+    const rendered = renderEmail({
+      preheader: `New enquiry from ${input.name}`,
+      heading: 'New contact form message',
+      blocks: [
+        {
+          kind: 'facts',
+          rows: [
+            { label: 'From', value: input.name },
+            { label: 'Email', value: input.email },
+            { label: 'Subject', value: input.subject },
+          ],
+        },
+        { kind: 'quote', text: input.message },
+      ],
+      cta: { label: 'Open in admin', url: `${baseUrl}/admin/support` },
+      footerNote: 'Reply to this email to respond to the sender directly.',
+    })
+
+    await Promise.all(
+      admins.map((admin) =>
+        sendEmail({
+          to: admin.email,
+          subject: `New enquiry: ${input.subject}`,
+          html: rendered.html,
+          text: rendered.text,
+          replyTo: input.email,
+        })
+      )
+    )
+  } catch (error) {
+    console.error('[email] notifyNewSupportTicket failed', error)
+  }
+}
+
 function subjectFor(status: OrderStatus, ctx: OrderContext): string {
   const ref = ctx.orderNumber
 

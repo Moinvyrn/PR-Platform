@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'PR Platform terms of service — the agreement governing your use of our press release distribution platform.',
+  description: 'PressCoPR terms of service — the agreement governing your use of our press release distribution platform.',
 }
 
 export default function TermsPage() {
@@ -14,13 +14,13 @@ export default function TermsPage() {
 
       <div className="space-y-8">
         <p className="text-foreground-muted leading-relaxed">
-          By using PR Platform (&quot;the Platform&quot;), you agree to these Terms of Service. Please read them carefully before placing an order.
+          By using PressCoPR (&quot;the Platform&quot;), you agree to these Terms of Service. Please read them carefully before placing an order.
         </p>
 
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">1. Service Description</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            PR Platform provides press release distribution services to media outlets as described in each package. We submit your press release to the outlets listed in your selected package and provide a publication report upon completion. We do not guarantee editorial coverage — outlets retain independent editorial discretion over what they publish.
+            PressCoPR provides press release distribution services to media outlets as described in each package. We submit your press release to the outlets listed in your selected package and provide a publication report upon completion. We do not guarantee editorial coverage — outlets retain independent editorial discretion over what they publish.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function TermsPage() {
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">7. Limitation of Liability</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            PR Platform&apos;s liability is limited to the amount paid for the specific order in question. We are not liable for indirect, incidental, or consequential damages arising from the use of our services.
+            PressCoPR&apos;s liability is limited to the amount paid for the specific order in question. We are not liable for indirect, incidental, or consequential damages arising from the use of our services.
           </p>
         </div>
 

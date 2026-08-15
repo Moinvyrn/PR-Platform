@@ -34,6 +34,7 @@ const mediaPlatformSchema = z.object({
     (v) => v === null || /^https?:\/\/\S+$/i.test(v),
     'Enter a valid link starting with http:// or https://'
   ),
+  isVerified: z.boolean(),
 })
 
 function readMediaPlatformForm(formData: FormData) {
@@ -42,6 +43,7 @@ function readMediaPlatformForm(formData: FormData) {
     region: String(formData.get('region') ?? ''),
     category: String(formData.get('category') ?? ''),
     logoUrl: String(formData.get('logoUrl') ?? ''),
+    isVerified: formData.get('isVerified') === 'on',
   }
 }
 
@@ -158,6 +160,55 @@ export async function updateMediaPlatform(
 
   revalidateMediaPlatforms()
   return successState<MediaPlatformField>(`"${data.name}" saved.`)
+}
+
+/**
+ * Add or remove an outlet from the PressCo Verified Media Network.
+ *
+ * Kept separate from the active toggle on purpose: "we can publish here" and
+ * "we have a confirmed relationship here" are different claims, and the
+ * verified badge is customer-facing, so it should never be flipped as a side
+ * effect of changing visibility.
+ */
+export async function toggleMediaPlatformVerified(
+  _previous: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const actor = await requirePermission('media_platform.manage')
+
+  const id = String(formData.get('id') ?? '')
+  if (!z.string().uuid().safeParse(id).success) {
+    return formErrorState('Invalid outlet reference.')
+  }
+
+  const [existing] = await db
+    .select({ name: mediaPlatforms.name, isVerified: mediaPlatforms.isVerified })
+    .from(mediaPlatforms)
+    .where(eq(mediaPlatforms.id, id))
+    .limit(1)
+  if (!existing) return formErrorState('That outlet no longer exists.')
+
+  const next = !existing.isVerified
+
+  try {
+    await db.batch([
+      db.update(mediaPlatforms).set({ isVerified: next }).where(eq(mediaPlatforms.id, id)),
+      auditInsert(actor.id, 'media_platform.verification_changed', id, {
+        name: existing.name,
+        isVerified: next,
+      }),
+    ] as never)
+  } catch (error) {
+    console.error('[toggleMediaPlatformVerified]', error)
+    return formErrorState('Could not update the outlet. Please try again.')
+  }
+
+  revalidateMediaPlatforms()
+  return successState(
+    next
+      ? `"${existing.name}" added to the Verified Media Network.`
+      : `"${existing.name}" removed from the Verified Media Network.`
+  )
 }
 
 export async function toggleMediaPlatformActive(

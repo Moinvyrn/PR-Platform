@@ -6,6 +6,7 @@ import { db } from '@/lib/db'
 import { orderMessages } from '@/lib/db/schema'
 import { requireActor } from '@/lib/auth/dal'
 import { getOrderDetailForActor } from '@/lib/dal/customer-orders'
+import { notifyOrderReply } from '@/lib/email/notifications'
 import {
   type ActionState,
   fieldErrorState,
@@ -73,6 +74,13 @@ export async function sendOrderMessage(
 
   revalidatePath(`/dashboard/orders/${data.orderId}`)
   revalidatePath('/dashboard/messages')
+  revalidatePath(`/admin/orders/${data.orderId}`)
+
+  // Only staff replies reach the customer's inbox. A customer messaging us
+  // shouldn't email themselves, and internal notes must never leave.
+  if (isStaff && !data.isInternalNote) {
+    await notifyOrderReply(data.orderId, data.body)
+  }
 
   return successState<MessageField>('Message sent.')
 }

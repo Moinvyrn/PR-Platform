@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Globe2, Plus } from 'lucide-react'
+import { BadgeCheck, Globe2, Plus } from 'lucide-react'
 import { PageHeader } from '@/components/shell/page-header'
 import { EmptyState } from '@/components/ui/empty-state'
 import { requirePermission } from '@/lib/auth/dal'
@@ -155,13 +155,24 @@ export default async function AdminMediaPlatformsPage({
                       {p.region && (
                         <span className="text-xs text-foreground-muted shrink-0">{p.region}</span>
                       )}
+                      {p.isVerified && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-light border border-green/20 text-green text-xs font-medium shrink-0">
+                          <BadgeCheck className="w-3 h-3" aria-hidden="true" />
+                          Verified
+                        </span>
+                      )}
                       {!p.isActive && (
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-muted border border-border text-foreground-muted text-xs font-medium shrink-0">
                           Inactive
                         </span>
                       )}
                     </div>
-                    <MediaPlatformRowActions id={p.id} name={p.name} isActive={p.isActive} />
+                    <MediaPlatformRowActions
+                      id={p.id}
+                      name={p.name}
+                      isActive={p.isActive}
+                      isVerified={p.isVerified}
+                    />
                   </li>
                 ))}
               </ul>

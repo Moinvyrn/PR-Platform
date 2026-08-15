@@ -11,19 +11,24 @@ import 'server-only'
  * some clients block HTML, and a text part materially improves deliverability.
  */
 
+/**
+ * Mirrors the PressCoPR tokens in `globals.css`. Duplicated as literals
+ * because email clients strip CSS custom properties — every colour has to be
+ * inlined. Keep in sync with the `@theme` block if the brand changes.
+ */
 const PALETTE = {
-  ink: '#12161C',
-  paper: '#FAF9F6',
-  gold: '#D9A441',
-  goldDark: '#B8882E',
-  green: '#2F9E62',
+  ink: '#111111',
+  paper: '#F7F7F5',
+  accent: '#8DDB55',
+  green: '#2F7D28',
+  greenLight: '#E7F6DB',
   slate: '#5B6472',
-  border: '#E2DFD9',
+  border: '#E5E5E1',
   surface: '#FFFFFF',
 }
 
 function appName(): string {
-  return process.env.NEXT_PUBLIC_APP_NAME ?? 'PR Platform'
+  return process.env.NEXT_PUBLIC_APP_NAME ?? 'PressCoPR'
 }
 
 function escapeHtml(value: string): string {
@@ -67,7 +72,7 @@ export function renderEmail(input: TemplateInput): { html: string; text: string 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${PALETTE.surface};border:1px solid ${PALETTE.border};border-radius:12px;overflow:hidden;">
 
 <tr><td style="padding:28px 32px 0;">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:${PALETTE.goldDark};">${escapeHtml(appName())}</p>
+<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:${PALETTE.green};">${escapeHtml(appName())}</p>
 </td></tr>
 
 <tr><td style="padding:16px 32px 0;">
@@ -81,7 +86,7 @@ ${body}
 ${
   input.cta
     ? `<tr><td style="padding:12px 32px 8px;">
-<a href="${input.cta.url}" style="display:inline-block;background:${PALETTE.ink};color:${PALETTE.paper};text-decoration:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;">${escapeHtml(input.cta.label)}</a>
+<a href="${input.cta.url}" style="display:inline-block;background:${PALETTE.accent};color:${PALETTE.ink};text-decoration:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;">${escapeHtml(input.cta.label)}</a>
 </td></tr>`
     : ''
 }
@@ -136,7 +141,7 @@ ${block.rows
 </table>`
 
     case 'quote':
-      return `<div style="margin:0 0 16px;padding:14px 16px;background:${PALETTE.paper};border-left:3px solid ${PALETTE.gold};border-radius:4px;">
+      return `<div style="margin:0 0 16px;padding:14px 16px;background:${PALETTE.paper};border-left:3px solid ${PALETTE.accent};border-radius:4px;">
 <p style="margin:0;font-size:14px;line-height:1.6;color:${PALETTE.ink};white-space:pre-wrap;">${escapeHtml(block.text)}</p>
 </div>`
 
@@ -150,7 +155,7 @@ ${block.items.map((i) => `<li style="margin-bottom:6px;">${escapeHtml(i)}</li>`)
 ${block.items
   .map(
     (i) =>
-      `<li style="margin-bottom:4px;"><a href="${i.url}" style="color:${PALETTE.goldDark};">${escapeHtml(i.label)}</a></li>`
+      `<li style="margin-bottom:4px;"><a href="${i.url}" style="color:${PALETTE.green};">${escapeHtml(i.label)}</a></li>`
   )
   .join('\n')}
 </ul>`
