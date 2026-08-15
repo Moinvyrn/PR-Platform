@@ -47,7 +47,7 @@ function fromAddress(): string {
   if (configured && configured !== 'noreply@example.com') return configured
   // Resend's shared sender works without domain verification, but only
   // delivers to the account owner's own verified address.
-  return 'PR Platform <onboarding@resend.dev>'
+  return 'PressCoPR <onboarding@resend.dev>'
 }
 
 /**

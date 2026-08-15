@@ -57,7 +57,7 @@ export function PublicationReportDocument({ data }: { data: PublicationReportDat
   return (
     <Document
       title={`Publication Report — ${data.orderNumber}`}
-      author="PR Platform"
+      author="PressCoPR"
     >
       <Page size="A4" style={styles.page}>
         <Text style={styles.title}>Publication Report</Text>
@@ -110,7 +110,7 @@ export function PublicationReportDocument({ data }: { data: PublicationReportDat
             month: 'long',
             year: 'numeric',
           })}{' '}
-          — PR Platform
+          — PressCoPR
         </Text>
       </Page>
     </Document>

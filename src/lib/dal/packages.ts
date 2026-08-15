@@ -42,6 +42,7 @@ export type PackageDetail = PackageListItem & {
     region: string | null
     category: string | null
     isActive: boolean
+    isVerified: boolean
     logoUrl: string | null
   }[]
 }
@@ -54,6 +55,7 @@ export type MediaPlatformOption = {
   region: string | null
   category: string | null
   isActive: boolean
+  isVerified: boolean
   logoUrl: string | null
 }
 
@@ -225,6 +227,7 @@ export async function getPackageOutlets(packageId: string, options: { activeOnly
       region: mediaPlatforms.region,
       category: mediaPlatforms.category,
       isActive: mediaPlatforms.isActive,
+      isVerified: mediaPlatforms.isVerified,
       logoUrl: mediaPlatforms.logoUrl,
     })
     .from(packageMediaPlatforms)
@@ -280,6 +283,7 @@ export async function getMediaPlatforms(): Promise<MediaPlatformOption[]> {
       region: mediaPlatforms.region,
       category: mediaPlatforms.category,
       isActive: mediaPlatforms.isActive,
+      isVerified: mediaPlatforms.isVerified,
       logoUrl: mediaPlatforms.logoUrl,
     })
     .from(mediaPlatforms)
@@ -295,6 +299,7 @@ export async function getMediaPlatformById(id: string): Promise<MediaPlatformOpt
       region: mediaPlatforms.region,
       category: mediaPlatforms.category,
       isActive: mediaPlatforms.isActive,
+      isVerified: mediaPlatforms.isVerified,
       logoUrl: mediaPlatforms.logoUrl,
     })
     .from(mediaPlatforms)

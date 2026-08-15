@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
   const rawBody = await request.text()
   const signature = request.headers.get('verif-hash')
 
-  if (!verifyWebhookSignature(signature)) {
+  if (!(await verifyWebhookSignature(signature))) {
     console.warn('[flutterwave webhook] rejected: bad signature')
     return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
   }

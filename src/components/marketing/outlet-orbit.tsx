@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- outlet logos come from
    admin-supplied URLs across arbitrary hosts, which next/image can't
    allowlist ahead of time. */
-import { Radio } from 'lucide-react'
+import Image from 'next/image'
 import { getMediaPlatforms } from '@/lib/dal/packages'
 
 const FEATURED_NAMES = ['Forbes', 'Reuters', 'Bloomberg', 'Vanguard', 'Punch', 'TechCabal', 'CNBC', 'BusinessDay']
@@ -40,9 +40,13 @@ export async function OutletOrbit() {
 
       {/* Centre — your story */}
       <div className="absolute inset-[26%] rounded-full bg-surface-raised border border-border shadow-xl flex flex-col items-center justify-center gap-2.5 p-4">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-ink text-paper shrink-0">
-          <Radio className="w-5 h-5" />
-        </div>
+        <Image
+          src="/brand/icon-192.png"
+          alt=""
+          width={40}
+          height={40}
+          className="w-10 h-10 rounded-xl shrink-0"
+        />
         <div className="w-full space-y-1.5 px-2">
           <div className="h-1.5 rounded-full bg-surface-muted w-full" />
           <div className="h-1.5 rounded-full bg-surface-muted w-4/5 mx-auto" />

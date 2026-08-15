@@ -2,7 +2,7 @@ import { getPlatformSettings } from '@/lib/dal/settings'
 import { clientEnv } from '@/lib/env'
 import { WhatsAppWidget } from './whatsapp-widget'
 
-const DEFAULT_MESSAGE = "Hi! I'd like to ask about PR Platform."
+const DEFAULT_MESSAGE = "Hi! I'd like to ask about PressCoPR."
 
 /**
  * Site-wide WhatsApp chat widget — mounted once in the root layout so it

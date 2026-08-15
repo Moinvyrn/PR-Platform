@@ -4,7 +4,7 @@ import { ArrowRight, Tag, Clock, CheckCircle, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Offers',
-  description: 'Current deals and promotional offers on PR Platform press release distribution packages.',
+  description: 'Current deals and promotional offers on PressCoPR press release distribution packages.',
 }
 
 export default function OffersPage() {
@@ -33,7 +33,7 @@ export default function OffersPage() {
             {
               title: 'First Order Discount',
               discount: '15% OFF',
-              description: 'New to PR Platform? Get 15% off your first press release distribution package. Use code at checkout.',
+              description: 'New to PressCoPR? Get 15% off your first press release distribution package. Use code at checkout.',
               code: 'FIRST15',
               conditions: ['Valid for new customers only', 'Applies to all packages', 'Cannot be combined with other offers'],
               validUntil: 'December 31, 2026',
@@ -57,7 +57,7 @@ export default function OffersPage() {
             {
               title: 'Referral Reward',
               discount: '₦25,000 Credit',
-              description: 'Refer a friend to PR Platform and you both get ₦25,000 credit towards your next order. No limit on referrals.',
+              description: 'Refer a friend to PressCoPR and you both get ₦25,000 credit towards your next order. No limit on referrals.',
               code: 'Ask us for your referral link',
               conditions: ['Referred friend must complete a paid order', 'Credit applied to your account balance', 'No limit on referral count'],
               validUntil: 'Ongoing',

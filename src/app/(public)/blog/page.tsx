@@ -7,7 +7,7 @@ import { formatDate } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Insights on press release distribution, PR strategy, media relations, and brand building from the PR Platform team.',
+  description: 'Insights on press release distribution, PR strategy, media relations, and brand building from the PressCoPR team.',
 }
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>

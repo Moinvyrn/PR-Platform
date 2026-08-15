@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Editorial Guidelines',
-  description: 'PR Platform editorial guidelines for press release submissions. Learn our standards for content quality, formatting, and acceptable topics.',
+  description: 'PressCoPR editorial guidelines for press release submissions. Learn our standards for content quality, formatting, and acceptable topics.',
 }
 
 export default function EditorialGuidelinesPage() {

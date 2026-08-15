@@ -4,7 +4,7 @@ import { ArrowRight, Building2, CheckCircle, Globe, Users, Award } from 'lucide-
 
 export const metadata: Metadata = {
   title: 'For PR Agencies',
-  description: 'Partner with PR Platform — white-label distribution, volume pricing, and dedicated account management for PR agencies.',
+  description: 'Partner with PressCoPR — white-label distribution, volume pricing, and dedicated account management for PR agencies.',
 }
 
 export default function PrAgenciesPage() {

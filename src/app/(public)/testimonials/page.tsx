@@ -4,7 +4,7 @@ import { Star, Quote, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Testimonials',
-  description: 'See what businesses say about PR Platform — real reviews from clients who\'ve used our press release distribution services.',
+  description: 'See what businesses say about PressCoPR — real reviews from clients who\'ve used our press release distribution services.',
 }
 
 const TESTIMONIALS = [
@@ -33,7 +33,7 @@ const TESTIMONIALS = [
     name: 'Amara Nwosu',
     role: 'Marketing Director',
     company: 'Bloom Healthcare',
-    quote: 'We needed coverage across both Nigerian and international media outlets for our Series A announcement. PR Platform delivered on all 18 outlets in the package — every single one.',
+    quote: 'We needed coverage across both Nigerian and international media outlets for our Series A announcement. PressCoPR delivered on all 18 outlets in the package — every single one.',
     rating: 5,
   },
   {
@@ -47,7 +47,7 @@ const TESTIMONIALS = [
     name: 'Ngozi Okafor',
     role: 'Brand Manager',
     company: 'Afro Cosmetics',
-    quote: 'We\'ve used PR Platform for three product launches now. The consistency and reliability is what keeps us coming back. Their editorial team also catches errors we miss every time.',
+    quote: 'We\'ve used PressCoPR for three product launches now. The consistency and reliability is what keeps us coming back. Their editorial team also catches errors we miss every time.',
     rating: 5,
   },
   {
@@ -83,7 +83,7 @@ export default function TestimonialsPage() {
             Trusted by businesses across Africa
           </h1>
           <p className="text-lg text-foreground-muted leading-relaxed">
-            Real stories from real clients. See why hundreds of businesses choose PR Platform for their press release distribution.
+            Real stories from real clients. See why hundreds of businesses choose PressCoPR for their press release distribution.
           </p>
         </div>
       </section>

@@ -7,6 +7,7 @@ import { db } from '@/lib/db'
 import { auditLogs, supportTickets } from '@/lib/db/schema'
 import { requirePermission, getCurrentActor } from '@/lib/auth/dal'
 import { getSupportTicketById } from '@/lib/dal/support'
+import { notifyNewSupportTicket } from '@/lib/email/notifications'
 import {
   type ActionState,
   fieldErrorState,
@@ -70,6 +71,15 @@ export async function submitContactForm(
     console.error('[submitContactForm]', error)
     return formErrorState<ContactFormField>('Could not send your message. Please try again.')
   }
+
+  // Best-effort: staff shouldn't have to poll the admin inbox to notice an
+  // enquiry. Never allowed to fail the submission the customer just made.
+  await notifyNewSupportTicket({
+    name: data.name,
+    email: data.email,
+    subject: data.subject,
+    message: data.message,
+  })
 
   revalidatePath('/admin/support')
   return successState<ContactFormField>(

@@ -1,5 +1,6 @@
 import 'server-only'
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { getPaymentSecrets } from '@/lib/dal/settings'
 
 /**
  * Paystack integration.
@@ -12,20 +13,26 @@ const PAYSTACK_API = 'https://api.paystack.co'
 
 export class PaystackNotConfiguredError extends Error {
   constructor() {
-    super('PAYSTACK_SECRET_KEY is not set')
+    super('No Paystack secret key — set one in Admin → Settings or PAYSTACK_SECRET_KEY')
     this.name = 'PaystackNotConfiguredError'
   }
 }
 
-function secretKey(): string {
-  const key = process.env.PAYSTACK_SECRET_KEY
-  if (!key) throw new PaystackNotConfiguredError()
-  return key
+/**
+ * Resolve the secret key. `getPaymentSecrets()` prefers the environment
+ * variable and falls back to whatever is saved in Admin → Settings, so the
+ * business can supply its own credentials without a redeploy.
+ */
+async function secretKey(): Promise<string> {
+  const { paystackSecretKey } = await getPaymentSecrets()
+  if (!paystackSecretKey) throw new PaystackNotConfiguredError()
+  return paystackSecretKey
 }
 
-/** Whether Paystack is usable in this environment. */
-export function isPaystackConfigured(): boolean {
-  return Boolean(process.env.PAYSTACK_SECRET_KEY)
+/** Whether Paystack is usable — from either source. */
+export async function isPaystackConfigured(): Promise<boolean> {
+  const { paystackSecretKey } = await getPaymentSecrets()
+  return Boolean(paystackSecretKey)
 }
 
 // ---------------------------------------------------------------------------
@@ -56,7 +63,7 @@ export async function initializeTransaction(
 ): Promise<InitializeResult> {
   let key: string
   try {
-    key = secretKey()
+    key = await secretKey()
   } catch {
     return {
       ok: false,
@@ -132,7 +139,7 @@ export type VerifyResult =
 export async function verifyTransaction(reference: string): Promise<VerifyResult> {
   let key: string
   try {
-    key = secretKey()
+    key = await secretKey()
   } catch {
     return { ok: false, error: 'Payment provider is not configured.' }
   }
@@ -197,10 +204,16 @@ export async function verifyTransaction(reference: string): Promise<VerifyResult
  * run against the *raw* body — re-serialising parsed JSON would change the bytes
  * and break the digest.
  */
-export function verifyWebhookSignature(rawBody: string, signature: string | null): boolean {
+export async function verifyWebhookSignature(
+  rawBody: string,
+  signature: string | null
+): Promise<boolean> {
   if (!signature) return false
 
-  const key = process.env.PAYSTACK_WEBHOOK_SECRET ?? process.env.PAYSTACK_SECRET_KEY
+  // Paystack signs with the account's secret key unless a dedicated webhook
+  // secret is configured, so fall through to the resolved secret key.
+  const { paystackSecretKey } = await getPaymentSecrets()
+  const key = process.env.PAYSTACK_WEBHOOK_SECRET ?? paystackSecretKey
   if (!key) return false
 
   const expected = createHmac('sha512', key).update(rawBody, 'utf8').digest('hex')

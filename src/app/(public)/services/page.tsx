@@ -4,7 +4,7 @@ import { ArrowRight, Globe, FileText, PenTool, TrendingUp, Users, Megaphone, Bui
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'Explore PR Platform services — press release distribution, writing, editing, personal branding, social media promotion, and more.',
+  description: 'Explore PressCoPR services — press release distribution, writing, editing, personal branding, social media promotion, and more.',
 }
 
 export default function ServicesPage() {

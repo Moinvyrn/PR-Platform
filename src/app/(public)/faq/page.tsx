@@ -14,7 +14,7 @@ const FAQ_SECTIONS = [
     title: 'Getting Started',
     items: [
       {
-        question: 'How does PR Platform work?',
+        question: 'How does PressCoPR work?',
         answer: 'Choose a package, place your order, submit your press release (or request our writing service), and we handle the rest. We submit your release to verified media outlets and provide you with a publication report containing live links once distribution is complete.',
       },
       {

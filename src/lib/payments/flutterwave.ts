@@ -1,5 +1,6 @@
 import 'server-only'
 import { timingSafeEqual } from 'node:crypto'
+import { getPaymentSecrets } from '@/lib/dal/settings'
 
 /**
  * Flutterwave integration.
@@ -19,15 +20,21 @@ export class FlutterwaveNotConfiguredError extends Error {
   }
 }
 
-function secretKey(): string {
-  const key = process.env.FLUTTERWAVE_SECRET_KEY
-  if (!key) throw new FlutterwaveNotConfiguredError()
-  return key
+/**
+ * Resolve the secret key. `getPaymentSecrets()` prefers the environment
+ * variable and falls back to whatever is saved in Admin → Settings, so the
+ * business can supply its own credentials without a redeploy.
+ */
+async function secretKey(): Promise<string> {
+  const { flutterwaveSecretKey } = await getPaymentSecrets()
+  if (!flutterwaveSecretKey) throw new FlutterwaveNotConfiguredError()
+  return flutterwaveSecretKey
 }
 
-/** Whether Flutterwave is usable in this environment. */
-export function isFlutterwaveConfigured(): boolean {
-  return Boolean(process.env.FLUTTERWAVE_SECRET_KEY)
+/** Whether Flutterwave is usable — from either source. */
+export async function isFlutterwaveConfigured(): Promise<boolean> {
+  const { flutterwaveSecretKey } = await getPaymentSecrets()
+  return Boolean(flutterwaveSecretKey)
 }
 
 // ---------------------------------------------------------------------------
@@ -59,7 +66,7 @@ export async function initializeTransaction(
 ): Promise<InitializeResult> {
   let key: string
   try {
-    key = secretKey()
+    key = await secretKey()
   } catch {
     return {
       ok: false,
@@ -136,7 +143,7 @@ export type VerifyResult =
 export async function verifyTransaction(reference: string): Promise<VerifyResult> {
   let key: string
   try {
-    key = secretKey()
+    key = await secretKey()
   } catch {
     return { ok: false, error: 'Payment provider is not configured.' }
   }
@@ -200,10 +207,10 @@ export async function verifyTransaction(reference: string): Promise<VerifyResult
  * string set in the dashboard — compared directly, still via a constant-time
  * comparison so the check cannot be probed by timing.
  */
-export function verifyWebhookSignature(signature: string | null): boolean {
+export async function verifyWebhookSignature(signature: string | null): Promise<boolean> {
   if (!signature) return false
 
-  const secret = process.env.FLUTTERWAVE_WEBHOOK_SECRET
+  const { flutterwaveWebhookSecret: secret } = await getPaymentSecrets()
   if (!secret) return false
 
   const a = Buffer.from(secret, 'utf8')

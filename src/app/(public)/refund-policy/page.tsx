@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Refund Policy',
-  description: 'PR Platform refund policy — learn about our refund process, eligibility, and timelines for press release distribution orders.',
+  description: 'PressCoPR refund policy — learn about our refund process, eligibility, and timelines for press release distribution orders.',
 }
 
 export default function RefundPolicyPage() {
@@ -48,7 +48,7 @@ export default function RefundPolicyPage() {
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">How to Request a Refund</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            To request a refund, contact us through the message feature on your order dashboard or email us at <a href="mailto:support@prplatform.com" className="text-green hover:underline">support@prplatform.com</a> with your order number and reason for the request. Refund requests are reviewed within 3-5 business days. Approved refunds are processed to the original payment method within 7-10 business days.
+            To request a refund, contact us through the message feature on your order dashboard or email us at <a href="mailto:support@presscopr.com" className="text-green hover:underline">support@presscopr.com</a> with your order number and reason for the request. Refund requests are reviewed within 3-5 business days. Approved refunds are processed to the original payment method within 7-10 business days.
           </p>
         </div>
 

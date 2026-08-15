@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Zap, Shield, BarChart3, Globe, Radio, ChevronRight, Star, Users, FileText, CheckCircle2, TrendingUp } from 'lucide-react'
+import { ArrowRight, Shield, BarChart3, Globe, Radio, ChevronRight, Star, Users, FileText, CheckCircle2, TrendingUp } from 'lucide-react'
 import { OutletMarquee } from '@/components/marketing/outlet-marquee'
 import { OutletOrbit } from '@/components/marketing/outlet-orbit'
 import { AccordionGroup, AccordionItem } from '@/components/ui/accordion'
@@ -53,21 +53,16 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
             {/* Left — copy */}
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green/10 border border-green/20 text-green text-xs font-medium mb-6 lg:mb-8">
-                <Zap className="w-3.5 h-3.5" />
-                Trusted by 500+ businesses
-              </div>
-
               <h1
                 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-ink tracking-tight leading-[1.08] mb-5 lg:mb-6 text-balance"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                Amplify your story.{' '}
-                <span className="text-green">Reach every outlet.</span>
+                Get Seen. Get Published.{' '}
+                <span className="text-green">Get Trusted.</span>
               </h1>
 
               <p className="text-lg text-foreground-muted leading-relaxed mb-7 lg:mb-10 max-w-lg">
-                Professional press release distribution to verified media outlets across Nigeria, Africa, and the world. Submit your release, we handle the rest.
+                Get your brand, business or story featured across leading Nigerian, African and international media.
               </p>
 
               <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -75,14 +70,14 @@ export default function HomePage() {
                   href="/packages"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all hover:shadow-lg"
                 >
-                  Browse Packages
+                  Explore Media Packages
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/how-it-works"
+                  href="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-surface-raised text-foreground text-sm font-semibold rounded-lg border border-border hover:border-foreground-muted transition-all"
                 >
-                  How It Works
+                  Talk to a PR Expert
                 </Link>
               </div>
             </div>
@@ -96,7 +91,7 @@ export default function HomePage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-accent/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-green/60" />
                   <span className="ml-3 text-xs font-mono text-foreground-muted truncate">
-                    prplatform.com/dashboard/orders/PRP-2026-0431
+                    presscopr.com/dashboard/orders/PRP-2026-0431
                   </span>
                 </div>
                 <div className="p-6 pb-10">
@@ -345,24 +340,24 @@ export default function HomePage() {
               className="text-3xl font-bold text-paper tracking-tight mb-4"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Ready to amplify your story?
+              Put your story in front of the right audience.
             </h2>
             <p className="text-slate-light mb-8">
-              Join hundreds of businesses who trust us with their press release distribution.
+              Pick a package, send us your story, and track it through to publication.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/packages"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-paper text-ink text-sm font-semibold rounded-lg hover:bg-paper/90 transition-all hover:shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-ink text-sm font-semibold rounded-lg hover:bg-accent/90 transition-all hover:shadow-lg"
               >
-                Browse Packages
+                Explore Media Packages
                 <ChevronRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 border border-paper/20 text-paper text-sm font-semibold rounded-lg hover:bg-paper/10 transition-all"
               >
-                Talk to Us
+                Talk to a PR Expert
               </Link>
             </div>
           </div>

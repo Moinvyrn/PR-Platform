@@ -31,7 +31,7 @@ const REASONS = [
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about PR Platform — our mission, our team, and why we are the trusted choice for press release distribution across Africa and beyond.',
+  description: 'Learn about PressCoPR — our mission, our team, and why we are the trusted choice for press release distribution across Africa and beyond.',
 }
 
 export default function AboutPage() {
@@ -44,7 +44,7 @@ export default function AboutPage() {
             We connect brands to the media outlets that matter
           </h1>
           <p className="text-lg text-foreground-muted leading-relaxed">
-            PR Platform was built to solve a simple problem: getting your story published shouldn&apos;t require a PR agency, personal connections, or guesswork. We built a transparent, trackable platform that handles distribution so you can focus on your message.
+            PressCoPR was built to solve a simple problem: getting your story published shouldn&apos;t require a PR agency, personal connections, or guesswork. We built a transparent, trackable platform that handles distribution so you can focus on your message.
           </p>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function AboutPage() {
               Why brands choose us
             </h2>
             <p className="text-foreground-muted max-w-lg mx-auto">
-              Six reasons distribution through PR Platform holds up to scrutiny.
+              Six reasons distribution through PressCoPR holds up to scrutiny.
             </p>
           </div>
 

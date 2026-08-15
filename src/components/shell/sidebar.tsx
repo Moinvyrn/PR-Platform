@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import {
   PanelLeftClose,
   PanelLeft,
-  Radio,
 } from 'lucide-react'
 import { NAV_ICONS, type NavItem } from './nav-policy'
 
@@ -22,7 +22,7 @@ type SidebarProps = {
   brandName?: string
 }
 
-export function Sidebar({ navigation, brandName = 'PR Platform' }: SidebarProps) {
+export function Sidebar({ navigation, brandName = 'PressCoPR' }: SidebarProps) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
 
@@ -62,10 +62,13 @@ export function Sidebar({ navigation, brandName = 'PR Platform' }: SidebarProps)
           collapsed ? 'justify-center' : 'gap-2.5'
         )}
       >
-        {/* Broadcast ripple motif — the signature icon */}
-        <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-ink text-paper shrink-0 shadow-sm">
-          <Radio className="w-4 h-4" aria-hidden="true" />
-        </div>
+        <Image
+          src="/brand/icon-192.png"
+          alt=""
+          width={32}
+          height={32}
+          className="w-8 h-8 rounded-lg shrink-0 shadow-sm"
+        />
         {!collapsed && (
           <span className="font-semibold text-ink text-[15px] tracking-tight truncate">
             {brandName}

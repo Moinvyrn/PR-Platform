@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Check, Clock, Globe, ShieldCheck, Tag } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Check, Clock, Globe, ShieldCheck, Tag } from 'lucide-react'
 import { getPackageBySlug, getPackages } from '@/lib/dal/packages'
 import { getUsdToNgnRate, ngnCentsToUsdCents } from '@/lib/currency/exchange-rate'
 import { formatCurrency } from '@/lib/utils'
@@ -170,11 +170,22 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
                 </p>
               ) : (
                 <>
-                  <p className="text-foreground-muted mb-6 leading-relaxed">
+                  <p className="text-foreground-muted mb-4 leading-relaxed">
                     The exact outlets your release is submitted to. If any outlet
                     can&rsquo;t run your story, we replace it with one of equivalent
                     standing at no extra cost.
                   </p>
+
+                  {pkg.outlets.some((o) => o.isVerified) && (
+                    <p className="flex items-center gap-2 text-sm text-foreground-muted mb-6">
+                      <BadgeCheck className="w-4 h-4 text-green shrink-0" aria-hidden="true" />
+                      Outlets marked with this badge are part of the{' '}
+                      <strong className="font-medium text-foreground">
+                        PressCo Verified Media Network
+                      </strong>
+                      .
+                    </p>
+                  )}
 
                   <div className="space-y-6">
                     {[...byRegion.entries()].map(([region, outlets]) => (
@@ -205,6 +216,12 @@ export default async function PackageDetailPage({ params }: { params: Params }) 
                                 />
                               )}
                               <span className="truncate">{outlet.name}</span>
+                              {outlet.isVerified && (
+                                <BadgeCheck
+                                  className="w-3.5 h-3.5 text-green shrink-0 ml-auto"
+                                  aria-label="PressCo Verified Media Network"
+                                />
+                              )}
                             </li>
                           ))}
                         </ul>

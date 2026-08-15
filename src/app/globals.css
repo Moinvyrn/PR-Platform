@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* =============================================================================
-   PR Platform — Design System Tokens
+   PressCoPR — Design System Tokens
    Architecture spec Section 6 + Blueprint Section 9 conventions
    ============================================================================= */
 
@@ -11,25 +11,36 @@
      Semantic names following blueprint Section 9.2 pattern
      ------------------------------------------------------------------------- */
 
-  /* Core palette — pale mint + sage green, matching Pressdia's actual brand
-     (confirmed from real screenshots, not the earlier text-fetch guess) */
-  --color-ink: #232B1B;
-  --color-paper: #F3F9E4;
-  --color-gold: #D9A441;
-  --color-gold-light: #F0D9A0;
-  --color-gold-dark: #B8882E;
-  --color-green: #2F9E62;
-  --color-green-light: #D1F2E0;
+  /* Core palette — PressCoPR brand, supplied by the client (14 Aug).
+     Bright green + near-black + white, with a pale green wash. */
+  --color-ink: #111111;
+  --color-paper: #F7F7F5;
+  /* The general-purpose green: links, status text, icons, bullets, borders.
+     Derived rather than taken from the client's list — their Dark Green
+     (#55B947) measures only 2.5:1 on white and fails WCAG AA, and this token
+     carries text in ~110 places. This is the deepest shade that still reads
+     as their brand while clearing AA (5.14:1). */
+  --color-green: #2F7D28;
+  /* The client's exact "Dark Green", kept for large graphic fills where it
+     shines and contrast is not a factor (progress bars, filled blocks). */
+  --color-green-bright: #55B947;
+  --color-green-light: #E7F6DB;
   --color-coral: #D9564C;
   --color-coral-light: #FDE8E6;
   --color-slate: #5B6472;
   --color-slate-light: #8C95A3;
 
   /* Semantic mappings */
-  --color-brand: #232B1B;
-  /* Primary CTA fill (light sage, paired with dark text) — was a dead alias,
-     now the button color Pressdia actually uses. */
-  --color-accent: #A8D878;
+  --color-brand: #111111;
+  /* Primary CTA fill — the signature PressCo green, always paired with
+     near-black text (11.15:1). White text on this fails badly (1.69:1), so
+     the bg-accent/text-ink convention is load-bearing, not stylistic. */
+  --color-accent: #8DDB55;
+  /* Client's "Pale Green", scoped to marketing section backgrounds on the
+     public site. Deliberately NOT mapped onto --color-surface-muted, which
+     drives admin hover states and table headers — tinting those green is
+     what made the dashboard read as unprofessional before. */
+  --color-brand-wash: #E7F6DB;
   /* Real dashboards (Linear, Stripe, Vercel, Notion) treat brand color as an
      accent, never a surface — chrome, canvas, and cards are all effectively
      neutral, and separation comes from a hairline border, not a color block.
@@ -37,16 +48,16 @@
      chips, links, badges. Canvas stays a hair off pure white so raised white
      cards/chrome still read as elevated, without the whole screen looking
      tinted. */
-  --color-surface: #FAFBF9;
+  --color-surface: #F7F7F5;
   --color-surface-raised: #FFFFFF;
-  --color-surface-muted: #F1F3EF;
+  --color-surface-muted: #F1F1EE;
   /* Sidebar / topbar background — neutral, matching cards, on purpose. */
   --color-chrome: #FFFFFF;
-  --color-foreground: #232B1B;
+  --color-foreground: #111111;
   --color-foreground-muted: #5B6472;
-  --color-border: #E4E8E0;
-  --color-border-muted: #ECEFEA;
-  --color-success: #2F9E62;
+  --color-border: #E5E5E1;
+  --color-border-muted: #EDEDE9;
+  --color-success: #2F7D28;
   --color-danger: #D9564C;
   --color-warning: #F97316;
   --color-info: #3B82F6;

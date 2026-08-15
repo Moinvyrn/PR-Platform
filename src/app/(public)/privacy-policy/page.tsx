@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'PR Platform privacy policy — how we collect, use, store, and protect your personal information.',
+  description: 'PressCoPR privacy policy — how we collect, use, store, and protect your personal information.',
 }
 
 export default function PrivacyPolicyPage() {
@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
 
       <div className="space-y-8">
         <p className="text-foreground-muted leading-relaxed">
-          This Privacy Policy explains how PR Platform (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses, and protects your personal information when you use our website and services.
+          This Privacy Policy explains how PressCoPR (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) collects, uses, and protects your personal information when you use our website and services.
         </p>
 
         <div>
@@ -49,14 +49,14 @@ export default function PrivacyPolicyPage() {
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">Your Rights</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            You have the right to access, correct, or delete your personal information. You can update your account details from your dashboard or contact us at <a href="mailto:privacy@prplatform.com" className="text-green hover:underline">privacy@prplatform.com</a> to request data deletion.
+            You have the right to access, correct, or delete your personal information. You can update your account details from your dashboard or contact us at <a href="mailto:privacy@presscopr.com" className="text-green hover:underline">privacy@presscopr.com</a> to request data deletion.
           </p>
         </div>
 
         <div>
           <h2 className="text-xl font-semibold text-ink mb-3">Contact</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            For privacy-related inquiries, contact us at <a href="mailto:privacy@prplatform.com" className="text-green hover:underline">privacy@prplatform.com</a>.
+            For privacy-related inquiries, contact us at <a href="mailto:privacy@presscopr.com" className="text-green hover:underline">privacy@presscopr.com</a>.
           </p>
         </div>
 
