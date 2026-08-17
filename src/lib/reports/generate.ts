@@ -4,7 +4,7 @@ import { renderToBuffer } from '@react-pdf/renderer'
 import { db } from '@/lib/db'
 import { publicationReports, users } from '@/lib/db/schema'
 import { getOrderById, getOrderOutlets } from '@/lib/dal/orders'
-import { uploadFile } from '@/lib/storage/blob'
+import { uploadFile } from '@/lib/storage/files'
 import { PublicationReportDocument } from './publication-report'
 
 /**

@@ -12,8 +12,14 @@ const serverEnvSchema = z.object({
   PAYSTACK_WEBHOOK_SECRET: z.string().optional(),
   FLUTTERWAVE_SECRET_KEY: z.string().optional(),
   FLUTTERWAVE_WEBHOOK_SECRET: z.string().optional(),
-  BLOB_READ_WRITE_TOKEN: z.string().optional(),
-  UPLOADTHING_TOKEN: z.string().optional(),
+  // Cloudflare R2 (S3-compatible) for user-uploaded files. All five are
+  // needed together — `isStorageConfigured()` treats a partial set as
+  // unconfigured rather than failing at upload time.
+  R2_ACCOUNT_ID: z.string().optional(),
+  R2_ACCESS_KEY_ID: z.string().optional(),
+  R2_SECRET_ACCESS_KEY: z.string().optional(),
+  R2_BUCKET_NAME: z.string().optional(),
+  R2_PUBLIC_URL: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM_EMAIL: z.string().email().optional().default('noreply@example.com'),
 })

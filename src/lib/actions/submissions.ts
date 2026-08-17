@@ -8,7 +8,7 @@ import { orderFiles, orderStatusHistory, orders } from '@/lib/db/schema'
 import { requireActor } from '@/lib/auth/dal'
 import { getOrderDetailForActor } from '@/lib/dal/customer-orders'
 import { notifyOrderStatus } from '@/lib/email/notifications'
-import { isBlobConfigured, uploadFile } from '@/lib/storage/blob'
+import { isStorageConfigured, uploadFile } from '@/lib/storage/files'
 import {
   type ActionState,
   fieldErrorState,
@@ -130,7 +130,7 @@ export async function submitMaterials(
     (f): f is File => f instanceof File && f.size > 0
   )
 
-  if (files.length > 0 && !isBlobConfigured()) {
+  if (files.length > 0 && !isStorageConfigured()) {
     return formErrorState<SubmissionField>(
       'File uploads are not turned on yet. Remove your attachments and describe them in the box below instead, or contact us.'
     )

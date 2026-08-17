@@ -8,7 +8,7 @@ import { db } from '@/lib/db'
 import { auditLogs, blogPosts } from '@/lib/db/schema'
 import { requirePermission } from '@/lib/auth/dal'
 import { blogSlugExists, getBlogPostById } from '@/lib/dal/blog'
-import { uploadFile } from '@/lib/storage/blob'
+import { uploadFile } from '@/lib/storage/files'
 import {
   type ActionState,
   fieldErrorState,
