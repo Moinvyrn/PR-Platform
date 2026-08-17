@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { auditLogs, mediaPlatforms } from '@/lib/db/schema'
 import { requirePermission } from '@/lib/auth/dal'
-import { uploadFile } from '@/lib/storage/blob'
+import { uploadFile } from '@/lib/storage/files'
 import {
   type ActionState,
   fieldErrorState,
