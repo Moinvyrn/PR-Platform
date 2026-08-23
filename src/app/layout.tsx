@@ -58,7 +58,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider>
+    /*
+      Signing in lands on the dashboard rather than the marketing homepage —
+      someone who already has an account wants their orders, not the sales
+      pitch. `/dashboard` is right for every role: the customer dashboard
+      layout forwards staff on to their own home via `homePathForRole()`.
+
+      These are *fallback* redirects deliberately. Clerk applies them only when
+      no `redirect_url` is present, so a visitor whom `auth.protect()` bounced
+      to sign-in still returns to the page they were actually after. The force
+      variants would override that and strand them on the dashboard.
+
+      Set here rather than in env vars because Clerk 7 dropped the
+      `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` name these were previously written
+      as — keeping it in code means the behaviour ships with the app instead of
+      depending on a value being present and correctly spelled on each host.
+    */
+    <ClerkProvider
+      signInFallbackRedirectUrl="/dashboard"
+      signUpFallbackRedirectUrl="/dashboard"
+    >
       <html
         lang="en"
         className={`${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
