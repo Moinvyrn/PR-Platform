@@ -87,7 +87,13 @@ for /f "tokens=5" %%p in ('netstat -aon ^| findstr /r /c:"LISTENING" ^| findstr 
 REM --- Launch --------------------------------------------------------------
 
 echo   [1/2] Starting Next.js dev server...
-start "PR Platform - dev server" cmd /k "cd /d %~dp0 && npm run dev"
+REM  dev:tunnel, not dev. Node closes an idle keep-alive connection after five
+REM  seconds without telling the peer, and ngrok reuses those connections - so
+REM  a request sent about six seconds after the last one gets a TCP reset and
+REM  no response, which ngrok shows as ERR_NGROK_3004. Browsers retry a dead
+REM  GET, so pages looked fine; POSTs are never retried, so it only ever hit
+REM  form submissions. dev:tunnel holds connections open for 75 seconds.
+start "PR Platform - dev server" cmd /k "cd /d %~dp0 && npm run dev:tunnel"
 
 echo         waiting for it to come up...
 set READY=0
