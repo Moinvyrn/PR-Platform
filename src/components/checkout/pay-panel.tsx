@@ -36,8 +36,9 @@ export function PayPanel({ orderNumber, amountCents, currency, provider, configu
 
       {!configured && (
         <p className="px-4 py-3 rounded-lg border border-green/30 bg-green/10 text-sm text-ink">
-          Card payment isn&rsquo;t configured on this environment yet. Your order is
-          saved — use the bank transfer details below, or contact us to pay by card.
+          Card payment isn&rsquo;t switched on yet. Your order is saved — contact our
+          team quoting <strong className="font-mono">{orderNumber}</strong> and we&rsquo;ll
+          arrange payment with you.
         </p>
       )}
 

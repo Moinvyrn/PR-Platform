@@ -13,6 +13,13 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Node launch scripts, not application code. keep-alive.cjs has to be
+  // CommonJS so it can be preloaded with --require, which the TypeScript
+  // rules would otherwise reject.
+  {
+    files: ["tools/**"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;

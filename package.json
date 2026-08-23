@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:tunnel": "node tools/with-keep-alive.mjs dev",
     "build": "next build",
     "start": "next start",
+    "start:tunnel": "next start --keepAliveTimeout 75000",
     "lint": "eslint",
     "storage:check": "tsx --conditions=react-server --env-file=.env.local src/lib/db/check-storage.ts",
     "db:push": "drizzle-kit push",
