@@ -181,8 +181,8 @@ export function PersonCard({ person, isSelf }: Props) {
 
       {isStaff && !isAdmin && !GRANTS_ENABLED && (
         <p className="px-5 pb-4 text-xs text-foreground-muted leading-relaxed">
-          Editors work the orders assigned to them. Finer-grained permissions
-          arrive with the payments, customers, and discounts screens.
+          Editors work the orders assigned to them, and nothing else. To give
+          someone wider access, make them an administrator.
         </p>
       )}
 
