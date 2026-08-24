@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 REM ===========================================================================
-REM  PR Platform - start the dev server and expose it through ngrok.
+REM  PressCoPR - start the dev server and expose it through ngrok.
 REM
 REM  Double-click this file. It opens two windows (Next.js and ngrok), waits
 REM  for the tunnel, then prints the public URL.
@@ -11,14 +11,14 @@ REM  Requires: Node.js, and ngrok on PATH with an authtoken already configured
 REM  (ngrok config add-authtoken YOUR_TOKEN).
 REM ===========================================================================
 
-title PR Platform - launcher
+title PressCoPR - launcher
 
 REM Always run from the folder this script lives in, whatever the caller's cwd.
 cd /d "%~dp0"
 
 echo.
 echo  ===========================================================
-echo    PR Platform - development launcher
+echo    PressCoPR - development launcher
 echo  ===========================================================
 echo.
 echo   Project: %CD%
@@ -93,7 +93,7 @@ REM  a request sent about six seconds after the last one gets a TCP reset and
 REM  no response, which ngrok shows as ERR_NGROK_3004. Browsers retry a dead
 REM  GET, so pages looked fine; POSTs are never retried, so it only ever hit
 REM  form submissions. dev:tunnel holds connections open for 75 seconds.
-start "PR Platform - dev server" cmd /k "cd /d %~dp0 && npm run dev:tunnel"
+start "PressCoPR - dev server" cmd /k "cd /d %~dp0 && npm run dev:tunnel"
 
 echo         waiting for it to come up...
 set READY=0
@@ -108,7 +108,7 @@ for /l %%i in (1,1,40) do (
 if !READY!==0 (
     echo.
     echo   [!] Dev server did not respond within 40 seconds.
-    echo       Check the "PR Platform - dev server" window for errors.
+    echo       Check the "PressCoPR - dev server" window for errors.
     echo       Starting ngrok anyway.
     echo.
 ) else (
@@ -117,7 +117,7 @@ if !READY!==0 (
 
 echo.
 echo   [2/2] Opening ngrok tunnel...
-start "PR Platform - ngrok" cmd /k "ngrok http 3000"
+start "PressCoPR - ngrok" cmd /k "ngrok http 3000"
 
 echo         waiting for the tunnel...
 set PUBLIC_URL=

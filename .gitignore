@@ -43,3 +43,7 @@ next-env.d.ts
 
 # Keep the placeholder template so the repo is usable after cloning
 !.env.local.example
+
+# Next.js writes both of these itself on every `next dev` — see
+# node_modules/next/dist/server/lib/generate-agent-files.js. Ignored rather
+# than deleted, because deleting them only brings them back on the next run.

@@ -2,17 +2,17 @@
 setlocal enabledelayedexpansion
 
 REM ===========================================================================
-REM  PR Platform - stop the dev server and the ngrok tunnel.
+REM  PressCoPR - stop the dev server and the ngrok tunnel.
 REM
 REM  Closing the two windows by hand works too; this is here for when they have
 REM  been minimised, or a previous run left something holding port 3000.
 REM ===========================================================================
 
-title PR Platform - stop
+title PressCoPR - stop
 
 echo.
 echo  ===========================================================
-echo    Stopping PR Platform
+echo    Stopping PressCoPR
 echo  ===========================================================
 echo.
 
