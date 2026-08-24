@@ -1,4 +1,4 @@
-# PR Platform
+# PressCoPR
 
 A press release distribution platform. Customers buy publication packages, send
 us their release, and track it through editorial review to publication. Article
@@ -47,6 +47,7 @@ Optional, and degrade gracefully when absent:
 |---|---|
 | `PAYSTACK_SECRET_KEY` | Card payment disabled; bank transfer still works |
 | `RESEND_API_KEY` | Emails render to the console and `.emails/` instead of sending |
+| `R2_*` (five vars) | File uploads switch off with a notice. All five are needed together |
 
 Then push the schema and seed the catalogue:
 
@@ -62,7 +63,9 @@ npm run db:seed
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Development server |
+| `npm run dev:tunnel` | Development server with a long HTTP keep-alive, for use behind ngrok |
 | `npm run build` | Production build |
+| `npm run start:tunnel` | Production server with the same keep-alive setting |
 | `npm run lint` | ESLint |
 | `npm run db:push` | Apply the Drizzle schema to the database |
 | `npm run db:seed` | Seed categories, media outlets, and packages |
@@ -114,15 +117,19 @@ New sign-ins are provisioned as `customer` automatically. Promote from
 
 ---
 
-## Documentation
+## Before it goes live
 
-See [`docs/`](./docs) for the architecture specification, engineering blueprint,
-implementation plan, handover notes, and testing checklists.
+Everything below is a value the business supplies, not work outstanding in the
+code. Each one is entered once and the feature it belongs to starts working.
 
-## Known gaps
-
-- File uploads are not implemented — submissions accept pasted text or a
-  document link
-- Publication report PDF generation is not built
-- Several admin screens are pending: payments, customers, discounts, media
-  platforms, audit log, blog, settings
+- **Payment credentials** — Paystack or Flutterwave keys, or bank account
+  details for manual transfers. Entered in **Admin → Settings**, never in
+  environment variables, so they can be changed without a redeploy.
+- **A sending domain** — with `RESEND_API_KEY` set, order emails send. Without
+  it they are written to `.emails/` and the server log.
+- **A custom domain on the R2 bucket** — Cloudflare rate-limits the `r2.dev`
+  URL and does not support it for production traffic. Change `R2_PUBLIC_URL`
+  once the domain is attached; existing files keep working, since only the host
+  in front of them changes.
+- **Verified outlets** — mark them under **Admin → Media Platforms** to show
+  the verified badge on package pages.

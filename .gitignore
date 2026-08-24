@@ -43,3 +43,8 @@ next-env.d.ts
 
 # Keep the placeholder template so the repo is usable after cloning
 !.env.local.example
+
+# Editor and tooling scratch files. AGENTS.md is written by `next dev` on every
+# run, so it is ignored rather than deleted — it would only come back.
+.cursor/
+.cursorrules
